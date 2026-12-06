@@ -18,12 +18,9 @@ SOURCES = {
         "url": "https://raw.githubusercontent.com/jpatokal/openflights/master/data/airports.dat",
         "note": "OpenFlights airport data",
     },
-    "noaa_lcd_ord_jan2026.csv": {
-        # VERIFY this URL in your browser before relying on it (station ID and dates).
-        "url": ("https://www.ncei.noaa.gov/access/services/data/v1"
-                "?dataset=local-climatological-data&stations=72530094846"
-                "&startDate=2026-01-01&endDate=2026-01-31&format=csv"),
-        "note": "NOAA LCD, O'Hare station",
+    "noaa_lcd_ord_2026.csv": {
+        "url": None,  # downloaded manually from NOAA NCEI LCD (station USW00094846); committed to the repo
+        "note": "NOAA LCD, O'Hare station USW00094846, Jan-Nov 2026 (committed, 7 MB)",
     },
     "T_ONTIME_REPORTING.csv": {
         "url": None,  # Box link requires manual download; see data/raw/T_ONTIME_REPORTING.md
