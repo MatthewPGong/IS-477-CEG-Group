@@ -25,9 +25,9 @@ SOURCES = {
                 "&startDate=2026-01-01&endDate=2026-01-31&format=csv"),
         "note": "NOAA LCD, O'Hare station",
     },
-    "bts_ontime_jan2026.csv": {
-        "url": None,  # set to a Box direct-download link if the file is >50MB
-        "note": "BTS On-Time Performance, January 2026 (downloaded via the BTS web form)",
+    "T_ONTIME_REPORTING.csv": {
+        "url": None,  # Box link requires manual download; see data/raw/T_ONTIME_REPORTING.md
+        "note": "BTS On-Time Performance, January 2026, all airports (stored on Box, >50MB)",
     },
 }
 
