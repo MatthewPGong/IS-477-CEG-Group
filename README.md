@@ -117,28 +117,13 @@ Among the 21,296 flights that were not cancelled or delayed by 60+ minutes, the 
 |Strong Wind|1437|6.75|
 |Poor Weather|5177|24.31|
 
-Flights scheduled in what was classified as "poor weather" experienced significant delays or cancellations 1760 out of 6937 times for a rate of 25.37%. Just 2,106 out of 18,044 flights in clear conditions were cancelled or significantly delayed, a rate of just 11.67%. You were about 2.2 times more likely to experience significant delays or cancellations at O'Hare in January 2026 when the weather was poor.
+Flights scheduled in what was classified as "poor weather" experienced significant delays or cancellations 1760 out of 6937 times for a rate of 25.37%. Just 2,106 out of 18,044 flights in clear conditions were cancelled or significantly delayed, a rate of just 11.67%. You were about 2.2 times more likely to experience significant delays or cancellations at O'Hare in January 2026 when the weather was poor. This is further illustrated by the visualization below.
+
+![output.png](output.png)
+
+This visualization shows that, although some flights may have avoided delays or cancellations, the likelihood of delays occurring was much greater. The 75th percentile of delays in poor weather is about 20 points higher than that bound is in good weather. 
 
 The biggest increase in likelihood of a potential cancellation or significant delay occurred when there was precipitation. These flight delays and cancellations occurred at a rate 20 percentage points higher among cancellations and significant delays than it did in flights with no delays (40.56% vs. 19.30%). Rain was therefore the biggest specific culprit of delays. 
-
-Another big difference-maker in delays and cancellations, however, was the airline operating the flight. Airlines with domestic flights departing O'Hare in January 2026 are listed below.
-
-|Airline|Average Delay|Number of Flights|Airline Type
-|---|---|---|---|
-|AA|23.767464|3362|National
-|AS|19.748691|194|National
-|B6|5.779661|62|National
-|DL|17.954044|562|National
-|F9|26.082474|295|National
-|MQ|17.448875|4017|Regional
-|NK|31.808962|463|National
-|OH|50.061093|350|Regional
-|OO|35.666667|5262|Regional
-|UA|18.720815|7205|National
-|WN|14.240157|257|National
-|YX|12.297261|3102|Regional
-
-Regional airlines like PSA Airlines (OH) and SkyWest Airlines (OO) struggled the most to keep flights on time. Spirit Airlines (NK) had the worst average delays among national airlines, with Frontier (F9) right behind them. The best rate among national airlines was Delta Airlines (DL). Regional airliner PSA Airlines passengers could expect delays almost three times greater than the delays Delta Airlines passengers could expect during January 2026 at O'Hare.
 
 Unfortunately, we would need a much larger sample size to analyze this in full. Only one months' worth of precipitation and wind data is hardly enough to definitively answer the research questions we asked. However, it is clear that the biggest weather factor impacting delays was precipitation. 
 
