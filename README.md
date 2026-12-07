@@ -60,6 +60,8 @@ Yes. The join key between flights and airports is `ORIGIN = iata`, and ORD exist
 
 ### Post-integration assessment
 
+This assessment was completed using a modified version of script 02 optimized to run on the integrated dataset, called [`scripts/05_data_quality_post_assessment.py`](scripts/05_data_quality_post_assessment.py). Results are saved in [`results/integrated_quality_post_assessment.csv`](results/integrated_quality_post_assessment.csv).
+
 - *Completeness:* The final dataset contains 25,131 rows, matching the information from the data cleaning section. 30 flights contain values for both `DEP_DELAY` and `CANCELLED`. This is also consistent with observations in the data cleaning section. There are 166 flights which do not contain corresponding weather information.
 - *Accuracy:* All flight carrier codes (i.e. AA, UA) are valid; there are no outliers or typos. All values for `CRS_DEP_TIME` remain two to four digit numbers constituting valid HHMM times. 
 - *Consistency:* 30 flights contain values for both `DEP_DELAY` and `CANCELLED`. All rows in `FL_DATE` are valid ISO dates. All values for `CRS_DEP_TIME` are valid HHMM times.
