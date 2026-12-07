@@ -1,0 +1,10 @@
+step,detail,value
+load,flights / airports / weather rows,"25,131 / 1 / 1,311"
+time,flights with a valid scheduled departure timestamp,"25,131"
+weather,rows kept (FM-15 + FM-16) of,"1,070 of 1,311"
+weather,observations sharing the same timestamp (kept last),0
+join weather,flights with a weather observation,"24,965 of 25,131 (99.3%)"
+join weather,median / max minutes between observation and departure,23 / 90
+join airports,flights matched to an airport record,"25,131 of 25,131"
+join traffic,scheduled departures per hour: min / median / max,1 / 48 / 81
+derived,"flights in poor weather (low visibility, precipitation, or strong wind)","6,921"
