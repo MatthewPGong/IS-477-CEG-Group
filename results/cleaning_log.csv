@@ -1,0 +1,9 @@
+dataset,step,issue_found,rows_before,rows_after,rows_removed
+flights,standardize ORIGIN and FL_DATE,"FL_DATE not ISO format, ORIGIN text unchecked",544003,544003,0
+flights,keep ORD departures in Jan 2026,file contains every US airport,544003,25131,518872
+flights,drop exact duplicates,duplicate rows (none found in raw data),25131,25131,0
+airports,"add header, read \N as missing","no header row, \N for missing values",7698,7698,0
+airports,keep ORD only,"7,698 airports worldwide, join needs one row",7698,1,7697
+weather,keep January 2026,file covers Jan-Nov 2026,11977,1343,10634
+weather,keep rows with at least one hourly reading,SOD/SOM summary rows without readings,1343,1311,32
+weather,"drop duplicates, sort by DATE",duplicate rows (none found in raw data),1311,1311,0

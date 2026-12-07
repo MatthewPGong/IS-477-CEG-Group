@@ -1,0 +1,63 @@
+dataset,dimension,check,value,note
+flights,completeness,rows,"544,003",T_ONTIME_REPORTING.csv
+flights,completeness,missing DEP_TIME,"25,164 (4.6%)",
+flights,completeness,missing DEP_DELAY,"25,229 (4.6%)",
+flights,completeness,missing DEP_DEL15,"25,229 (4.6%)",
+flights,completeness,missing CANCELLATION_CODE,"518,368 (95.3%)",
+flights,completeness,non-cancelled flights missing DEP_DELAY,0,
+flights,accuracy,CRS_DEP_TIME not a valid HHMM time,0,
+flights,accuracy,DEP_DELAY min / max (minutes),-59 / 3339,
+flights,accuracy,DEP_DELAY beyond +/-720 min (12 h),674,"possible outliers, review before removing"
+flights,accuracy,DEP_DEL15 disagrees with DEP_DELAY >= 15,0,
+flights,accuracy,ORIGIN/DEST not a 3-letter uppercase code,0,
+flights,consistency,fully duplicated rows,0,
+flights,consistency,"duplicate flights (date, carrier, flight no., time, origin, dest)",0,
+flights,consistency,FL_DATE not in YYYY-MM-DD format,544003,
+flights,consistency,ORIGIN with stray spaces or lowercase,0,
+flights,consistency,DEST with stray spaces or lowercase,0,
+flights,consistency,cancelled flights that still have DEP_DELAY,406,
+flights,consistency,cancelled flights that still have DEP_TIME,471,
+flights,consistency,cancelled flights without CANCELLATION_CODE,0,
+flights,consistency,non-cancelled flights with CANCELLATION_CODE,0,
+flights,timeliness,FL_DATE unparseable,0,
+flights,timeliness,FL_DATE range,2026-01-01 to 2026-01-31,
+flights,timeliness,days in range with no flights,0,
+airports,completeness,rows,"7,698",airports.dat
+airports,completeness,missing iata,"1,626 (21.1%)",
+airports,completeness,missing icao,1 (0.0%),
+airports,completeness,missing timezone,"1,021 (13.3%)",
+airports,completeness,"ORD record has iata, icao, name, lat, lon, timezone",True,
+airports,accuracy,latitude outside -90..90 or longitude outside -180..180,0,
+airports,accuracy,iata not a 3-letter uppercase code,1,e.g. codes that contain digits
+airports,accuracy,ORD latitude / longitude,41.9786 / -87.9048,"compare with the real O'Hare location (about 41.98, -87.90)"
+airports,consistency,duplicate airport_id,0,
+airports,consistency,duplicate iata codes (non-missing),0,
+airports,consistency,ORD records,1,must be exactly 1 for the join
+airports,consistency,iata with stray spaces or lowercase,0,
+airports,timeliness,date field in the file,none,"static snapshot; last update of OpenFlights not verified, airport locations rarely change"
+weather,completeness,rows x columns,"11,977 x 125",noaa_lcd_ord_2026.csv
+weather,completeness,stations,1,
+weather,completeness,rows in January 2026,"1,343",
+weather,completeness,January rows missing HourlyDryBulbTemperature,32 (2.4%),
+weather,completeness,January rows missing HourlyPrecipitation,915 (68.1%),
+weather,completeness,January rows missing HourlyWindSpeed,32 (2.4%),
+weather,completeness,January rows missing HourlyVisibility,32 (2.4%),
+weather,completeness,January rows with none of the 4 fields,32,"types: {'SOD': 31, 'SOM': 1}"
+weather,accuracy,HourlyPrecipitation non-numeric values,336,"T = trace amount, must be converted before analysis"
+weather,accuracy,temperature outside -50..50,0,values look metric (degrees C)
+weather,accuracy,wind speed outside 0..60,0,
+weather,accuracy,visibility outside 0..100,0,
+weather,accuracy,temperature min / max in January,-23.9 / 15.6,
+weather,consistency,fully duplicated rows,0,
+weather,consistency,January rows sharing station and timestamp,62,daily summary rows (SOD/SOM) share a timestamp with an hourly row
+weather,consistency,report types in January,"{'FM-15': 736, 'FM-16': 334, 'FM-12': 241, 'SOD': 31, 'SOM': 1}","mixed sources: FM-15 routine, FM-16 special, FM-12 synoptic, SOD/SOM summaries"
+weather,consistency,precipitation column dtype,object,text because of T and flag values
+weather,timeliness,DATE unparseable,0,
+weather,timeliness,DATE range in file,2026-01-01 to 2026-11-30,file covers more than the project period
+weather,timeliness,rows outside January 2026,"10,634",
+weather,timeliness,January hours with at least one reading,738 of 744 (99.2%),
+integration,feasibility,flights in the file / departing ORD,"544,003 / 25,131",
+integration,feasibility,ORD found in airports (join key ORIGIN = iata),True,
+integration,feasibility,flight dates vs weather dates,2026-01-01..2026-01-31 vs 2026-01-01..2026-01-31,
+integration,feasibility,ORD flights with a weather reading within 60 min of scheduled departure,99.9%,assumes BTS scheduled time and NOAA LCD time are both local time
+integration,feasibility,flights with delay value AND weather match (usable for analysis),"24,192",
