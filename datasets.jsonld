@@ -1,0 +1,286 @@
+{
+  "@context": "https://schema.org",
+  "@type": "DataCatalog",
+  "name": "O'Hare flight and weather source datasets",
+  "dataset": [
+    {
+      "@type": "Dataset",
+      "name": "BTS O'Hare departures, January 2026",
+      "description": "Scheduled departures from ORD, including canceled flights.",
+      "isBasedOn": "https://transtats.bts.gov/ontime/",
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Chicago O'Hare International Airport"
+      },
+      "variableMeasured": [
+        {
+          "@type": "PropertyValue",
+          "name": "FL_DATE",
+          "description": "Scheduled flight date.",
+          "unitText": "calendar date"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "OP_UNIQUE_CARRIER",
+          "description": "BTS carrier code.",
+          "unitText": "code"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "OP_CARRIER_FL_NUM",
+          "description": "Carrier flight number.",
+          "unitText": "identifier"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "ORIGIN_AIRPORT_ID",
+          "description": "BTS origin airport ID.",
+          "unitText": "identifier"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "ORIGIN_AIRPORT_SEQ_ID",
+          "description": "BTS origin airport ID for a version of its attributes.",
+          "unitText": "identifier"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "ORIGIN_CITY_MARKET_ID",
+          "description": "BTS origin city-market ID.",
+          "unitText": "identifier"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "ORIGIN",
+          "description": "Origin airport IATA code.",
+          "unitText": "code"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "DEST_AIRPORT_ID",
+          "description": "BTS destination airport ID.",
+          "unitText": "identifier"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "DEST_AIRPORT_SEQ_ID",
+          "description": "BTS destination airport ID for a version of its attributes.",
+          "unitText": "identifier"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "DEST_CITY_MARKET_ID",
+          "description": "BTS destination city-market ID.",
+          "unitText": "identifier"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "DEST",
+          "description": "Destination airport IATA code.",
+          "unitText": "code"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "CRS_DEP_TIME",
+          "description": "Scheduled local departure time, such as 700 for 07:00.",
+          "unitText": "HHMM"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "DEP_TIME",
+          "description": "Actual local departure time.",
+          "unitText": "HHMM"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "DEP_DELAY",
+          "description": "Actual minus scheduled departure time; negative means early.",
+          "unitText": "minutes"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "DEP_DEL15",
+          "description": "1 means departure delay of at least 15 minutes; 0 means below 15.",
+          "unitText": "binary code"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "CANCELLED",
+          "description": "1 means canceled; 0 means not canceled.",
+          "unitText": "binary code"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "CANCELLATION_CODE",
+          "description": "BTS reason for cancellation.",
+          "unitText": "code"
+        }
+      ],
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "../data/clean/flights_ord_jan2026_clean.csv"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "row_count",
+          "value": 25131
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "column_count",
+          "value": 17
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "name": "OpenFlights O'Hare airport information",
+      "description": "Airport identifiers, coordinates, and time zone for ORD.",
+      "isBasedOn": "https://openflights.org/data.php",
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Chicago O'Hare International Airport"
+      },
+      "variableMeasured": [
+        {
+          "@type": "PropertyValue",
+          "name": "iata",
+          "description": "Three-letter airport IATA code.",
+          "unitText": "code"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "icao",
+          "description": "Four-letter airport ICAO code.",
+          "unitText": "code"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "name",
+          "description": "Airport name.",
+          "unitText": "text"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "latitude",
+          "description": "Airport latitude; positive means north.",
+          "unitText": "decimal degrees"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "longitude",
+          "description": "Airport longitude; negative means west.",
+          "unitText": "decimal degrees"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "timezone",
+          "description": "IANA time zone, such as America/Chicago.",
+          "unitText": "time zone"
+        }
+      ],
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "../data/clean/airports_ord_clean.csv"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "row_count",
+          "value": 1
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "column_count",
+          "value": 6
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "name": "NOAA O'Hare weather, January 2026",
+      "description": "LCDv2 observations from station USW00094846.",
+      "isBasedOn": "https://www.ncei.noaa.gov/products/land-based-station/local-climatological-data",
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Chicago O'Hare International Airport"
+      },
+      "variableMeasured": [
+        {
+          "@type": "PropertyValue",
+          "name": "iata",
+          "description": "Three-letter airport IATA code.",
+          "unitText": "code"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "STATION",
+          "description": "NOAA weather station identifier.",
+          "unitText": "identifier"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "DATE",
+          "description": "Original weather observation timestamp; verify time basis during integration.",
+          "unitText": "date and time"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "REPORT_TYPE",
+          "description": "NOAA weather report-type code.",
+          "unitText": "code"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "SOURCE",
+          "description": "NOAA observation source code.",
+          "unitText": "code"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "HourlyDryBulbTemperature",
+          "description": "Dry-bulb air temperature.",
+          "unitText": "degrees Celsius"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "HourlyPrecipitation",
+          "description": "Hourly precipitation; T means trace and blank means missing or unreported.",
+          "unitText": "millimeters or trace code"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "HourlyWindSpeed",
+          "description": "Wind speed.",
+          "unitText": "meters per second"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "HourlyVisibility",
+          "description": "Horizontal visibility.",
+          "unitText": "kilometers"
+        }
+      ],
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "../data/clean/weather_ord_jan2026_clean.csv"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "row_count",
+          "value": 1311
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "column_count",
+          "value": 9
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+dataset,column,description,unit_or_format,inferred_pandas_dtype,missing_count
+flights_ord_jan2026_clean.csv,FL_DATE,Scheduled flight date.,calendar date,object,0
+flights_ord_jan2026_clean.csv,OP_UNIQUE_CARRIER,BTS carrier code.,code,object,0
+flights_ord_jan2026_clean.csv,OP_CARRIER_FL_NUM,Carrier flight number.,identifier,int64,0
+flights_ord_jan2026_clean.csv,ORIGIN_AIRPORT_ID,BTS origin airport ID.,identifier,int64,0
+flights_ord_jan2026_clean.csv,ORIGIN_AIRPORT_SEQ_ID,BTS origin airport ID for a version of its attributes.,identifier,int64,0
+flights_ord_jan2026_clean.csv,ORIGIN_CITY_MARKET_ID,BTS origin city-market ID.,identifier,int64,0
+flights_ord_jan2026_clean.csv,ORIGIN,Origin airport IATA code.,code,object,0
+flights_ord_jan2026_clean.csv,DEST_AIRPORT_ID,BTS destination airport ID.,identifier,int64,0
+flights_ord_jan2026_clean.csv,DEST_AIRPORT_SEQ_ID,BTS destination airport ID for a version of its attributes.,identifier,int64,0
+flights_ord_jan2026_clean.csv,DEST_CITY_MARKET_ID,BTS destination city-market ID.,identifier,int64,0
+flights_ord_jan2026_clean.csv,DEST,Destination airport IATA code.,code,object,0
+flights_ord_jan2026_clean.csv,CRS_DEP_TIME,"Scheduled local departure time, such as 700 for 07:00.",HHMM,int64,0
+flights_ord_jan2026_clean.csv,DEP_TIME,Actual local departure time.,HHMM,float64,893
+flights_ord_jan2026_clean.csv,DEP_DELAY,Actual minus scheduled departure time; negative means early.,minutes,float64,909
+flights_ord_jan2026_clean.csv,DEP_DEL15,1 means departure delay of at least 15 minutes; 0 means below 15.,binary code,float64,909
+flights_ord_jan2026_clean.csv,CANCELLED,1 means canceled; 0 means not canceled.,binary code,float64,0
+flights_ord_jan2026_clean.csv,CANCELLATION_CODE,BTS reason for cancellation.,code,object,24192
+airports_ord_clean.csv,iata,Three-letter airport IATA code.,code,object,0
+airports_ord_clean.csv,icao,Four-letter airport ICAO code.,code,object,0
+airports_ord_clean.csv,name,Airport name.,text,object,0
+airports_ord_clean.csv,latitude,Airport latitude; positive means north.,decimal degrees,float64,0
+airports_ord_clean.csv,longitude,Airport longitude; negative means west.,decimal degrees,float64,0
+airports_ord_clean.csv,timezone,"IANA time zone, such as America/Chicago.",time zone,object,0
+weather_ord_jan2026_clean.csv,iata,Three-letter airport IATA code.,code,object,0
+weather_ord_jan2026_clean.csv,STATION,NOAA weather station identifier.,identifier,object,0
+weather_ord_jan2026_clean.csv,DATE,Original weather observation timestamp; verify time basis during integration.,date and time,object,0
+weather_ord_jan2026_clean.csv,REPORT_TYPE,NOAA weather report-type code.,code,object,0
+weather_ord_jan2026_clean.csv,SOURCE,NOAA observation source code.,code,float64,0
+weather_ord_jan2026_clean.csv,HourlyDryBulbTemperature,Dry-bulb air temperature.,degrees Celsius,float64,0
+weather_ord_jan2026_clean.csv,HourlyPrecipitation,Hourly precipitation; T means trace and blank means missing or unreported.,millimeters or trace code,object,883
+weather_ord_jan2026_clean.csv,HourlyWindSpeed,Wind speed.,meters per second,float64,0
+weather_ord_jan2026_clean.csv,HourlyVisibility,Horizontal visibility.,kilometers,float64,0
