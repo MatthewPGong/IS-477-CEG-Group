@@ -96,4 +96,16 @@ import seaborn as sns
 df_airline = df.groupby("OP_UNIQUE_CARRIER").agg({"DEP_DELAY": "mean", "FL_DATE": "count"}).reset_index()
 df_airline
 
+# %%
+ax = sns.boxplot(x="poor_weather", y="DEP_DELAY", data=df, showfliers=False)
+ax.set_title("Departure Delays Grouped By Weather Conditions")
+ax.set_xlabel("Poor Weather")
+ax.set_ylabel("Departure Delay (minutes)")
+
+plt.ylim(-30, 120)
+plt.show()
+
+# %%
+
+
 
