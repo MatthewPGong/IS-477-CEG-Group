@@ -95,6 +95,51 @@ The cleaned data contains 25,131 flights, 1 airport, and 1,311 weather observati
 
 ## Findings
 
+To reiterate from the summary what our research question is: how do weather conditions relate to departure delays and cancellations at O'Hare, and what weather factors have the strongest impact or correlation with disruptions? Our original proposal also aimed to compare reliability across several airports, however we have decided to limit our analysis to only Chicago O'Hare Airport, particularly during January 2026, for scope and data cohesiveness reasons.
+
+3,881 flights departing O'Hare Airport in January 2026 experienced delays greater than 60 minutes or were cancelled. Of those flights, the following weather conditions were true:
+
+| Weather Type | Number of Flights Experiencing Conditions and Delays | Percentage of Total Delayed Flights|
+|---|---|---|
+|Low Visibility|696|17.93|
+|Precipitation|1574|40.56|
+|Strong Wind|396|10.20|
+|Poor Weather|1760|45.35|
+
+Among the 21,296 flights that were not cancelled or delayed by 60+ minutes, the following weather conditions were true:
+
+| Weather Type | Number of Flights Experiencing Conditions | Percentage of Total On Time Flights|
+|---|---|---|
+|Low Visibility|1449|6.80|
+|Precipitation|4111|19.30|
+|Strong Wind|1437|6.75|
+|Poor Weather|5177|24.31|
+
+Flights scheduled in what was classified as "poor weather" experienced significant delays or cancellations 1760 out of 6937 times for a rate of 25.37%. Just 2,106 out of 18,044 flights in clear conditions were cancelled or significantly delayed, a rate of just 11.67%. You were about 2.2 times more likely to experience significant delays or cancellations at O'Hare in January 2026 when the weather was poor.
+
+The biggest increase in likelihood of a potential cancellation or significant delay occurred when there was precipitation. These flight delays and cancellations occurred at a rate 20 percentage points higher among cancellations and significant delays than it did in flights with no delays (40.56% vs. 19.30%). Rain was therefore the biggest specific culprit of delays. 
+
+Another big difference-maker in delays and cancellations, however, was the airline operating the flight. Airlines with domestic flights departing O'Hare in January 2026 are listed below.
+
+|Airline|Average Delay|Number of Flights|Airline Type
+|---|---|---|---|
+|AA|23.767464|3362|National
+|AS|19.748691|194|National
+|B6|5.779661|62|National
+|DL|17.954044|562|National
+|F9|26.082474|295|National
+|MQ|17.448875|4017|Regional
+|NK|31.808962|463|National
+|OH|50.061093|350|Regional
+|OO|35.666667|5262|Regional
+|UA|18.720815|7205|National
+|WN|14.240157|257|National
+|YX|12.297261|3102|Regional
+
+Regional airlines like PSA Airlines (OH) and SkyWest Airlines (OO) struggled the most to keep flights on time. Spirit Airlines (NK) had the worst average delays among national airlines, with Frontier (F9) right behind them. The best rate among national airlines was Delta Airlines (DL). Regional airliner PSA Airlines passengers could expect delays almost three times greater than the delays Delta Airlines passengers could expect during January 2026 at O'Hare.
+
+Unfortunately, we would need a much larger sample size to analyze this in full. Only one months' worth of precipitation and wind data is hardly enough to definitively answer the research questions we asked. However, it is clear that the biggest weather factor impacting delays was precipitation. 
+
 ## Future Work
 
 Some lessons that we learned when working on this project include the following:
