@@ -20,6 +20,16 @@ We integrate three datasets, none from Kaggle. The first is the Bureau of Transp
 
 ## Data Profile
 
+Our project uses three datasets to study how weather relates to flight delays and cancellations at Chicago O’Hare International Airport during January 2026. These datasets give us information about flights, the airport, and local weather conditions.
+
+The first dataset is from the Bureau of Transportation Statistics (BTS). After filtering to flights departing from O’Hare in January 2026, we had 25,131 records and 17 columns. Each row represents a scheduled flight and includes information such as the airline, destination, scheduled and actual departure times, delay in minutes, and whether the flight was canceled. We kept canceled flights so we could calculate cancellation rates. We can also count scheduled departures to measure how busy the airport was at different times. BTS data source
+
+The second dataset is from OpenFlights. Our cleaned version has one row and six columns containing O’Hare’s airport codes, name, coordinates, and time zone. O’Hare’s codes are ORD and KORD, and its time zone is America/Chicago. This information helps connect the flight data to the airport’s location and weather station. OpenFlights data source
+
+The third dataset is NOAA’s Local Climatological Data, Version 2, from O’Hare weather station USW00094846. After filtering to January 2026, we kept 1,311 weather observations and nine columns. These include the observation date and time, station information, temperature, precipitation, wind speed, and visibility. Temperature is measured in Celsius, precipitation in millimeters, wind speed in meters per second, and visibility in kilometers. Some hours have multiple weather reports, so each row represents an observation. NOAA documentation
+
+We connect the datasets using airport codes and timestamps. The flight data uses ORD, which matches the airport code in OpenFlights. The NOAA station provides weather observations for O’Hare that can be matched to scheduled departure times. Since our project covers one airport during one winter month, our results will mainly describe that location and period.
+
 ## Data Quality
 
 We assessed all three raw datasets against four criteria (accuracy, completeness, timeliness, consistency) with [`scripts/02_assess_quality.py`](scripts/02_assess_quality.py). Every check and its result is saved in [`results/quality_assessment_pre_integration.csv`](results/quality_assessment_pre_integration.csv) (64 checks). The numbers below come from that file.
@@ -97,6 +107,16 @@ Compare more airports. The BTS file already includes 341 origin airports, so the
 Cover more time. January 2026 contains a limited number of severe weather events, so our results may reflect those specific storms. Extending the analysis to several years and to other seasons would test whether the relationships hold in summer thunderstorms, fog, and heat, and would provide enough events to estimate effects more reliably.
 
 ## Challenges
+
+One challenge was getting the three datasets into formats we could use together. The OpenFlights file did not have column headers, so we added them using the source’s descriptions. We also standardized flight dates and airport codes and filtered the data to O’Hare during January 2026. These steps made the files easier to work with before combining them. Cleaning notebook
+
+We also had to decide how to handle missing departure delays. There were 909 blank delay values in the cleaned flight data, and all of them belonged to canceled flights. We kept those flights and left their delays blank so they would still count toward the cancellation rate. Filling the blanks with zero would make them appear to have no departure delay and affect our calculations. All non-canceled flights in this subset had a recorded delay. Cleaning decisions
+
+Missing precipitation readings were another issue. Of the 1,311 weather observations, 883 had a blank precipitation value. Temperature, wind speed, and visibility had no missing values. NOAA uses blanks for missing or unreported precipitation and T for trace amounts. We kept these values during the initial cleaning so we would preserve that information. We will need to explain how they are handled in the analysis. NOAA documentation
+
+We also ran into problems sharing the original flight file because it was about 57 MB. Following the project instructions, we uploaded it to Box and added the link and download instructions to the README in data/raw. Our teammates initially could not access the link, so we changed the sharing settings. They then confirmed that it worked. The smaller airport and weather files were uploaded directly to GitHub. Raw data instructions
+
+Another challenge is matching flights to the correct weather observations. Flight departure times are stored as HHMM values, while weather reports have full timestamps and can occur several times within an hour. During integration, we need to check that the times line up and use a consistent rule for matching them. We also need to check how many flights have no weather match and make sure the merge does not accidentally create extra flight records.
 
 ## Reproducing
 
