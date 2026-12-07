@@ -22,7 +22,63 @@ We integrate three datasets, none from Kaggle. The first is the Bureau of Transp
 
 ## Data Quality
 
+We assessed all three raw datasets against four criteria (accuracy, completeness, timeliness, consistency) with [`scripts/02_assess_quality.py`](scripts/02_assess_quality.py). Every check and its result is saved in [`results/quality_assessment_pre_integration.csv`](results/quality_assessment_pre_integration.csv) (64 checks). The numbers below come from that file.
+
+### Pre-integration assessment
+
+**Flights (BTS On-Time Performance, 544,003 rows, all US airports).**
+- *Completeness:* `DEP_DELAY` is missing in 25,229 rows (4.6%), and `DEP_TIME` in 25,164. Every one of these belongs to a cancelled flight: no non-cancelled flight lacks a delay value. `CANCELLATION_CODE` is blank in 95.3% of rows, which is expected because only cancelled flights carry a code.
+- *Accuracy:* All `CRS_DEP_TIME` values are valid HHMM times, all origin and destination codes are three uppercase letters, and `DEP_DEL15` agrees with `DEP_DELAY >= 15` in every row. Delays range from -59 to 3,339 minutes, and 674 rows exceed 12 hours. These look like real but extreme events, so we flagged them instead of treating them as errors.
+- *Consistency:* There are no duplicate rows and no duplicate flights. Two problems exist. `FL_DATE` is stored as text such as `1/1/2026 12:00:00 AM` in all 544,003 rows, which is not ISO format. Also, 406 cancelled flights still have a `DEP_DELAY` value and 471 still have a `DEP_TIME`.
+- *Timeliness:* Dates run from 2026-01-01 to 2026-01-31 with no day missing, which matches the project period.
+
+**Airports (OpenFlights, 7,698 rows).**
+- *Completeness:* 1,626 airports (21.1%) have no IATA code and 1,021 (13.3%) have no timezone. The O'Hare (ORD) record is complete.
+- *Accuracy:* All coordinates are in valid ranges. ORD sits at 41.9786, -87.9048, which matches the real location. One IATA code (`DU9`) is not three letters.
+- *Consistency:* There are no duplicate airport IDs or IATA codes, and ORD appears exactly once, which the join requires.
+- *Timeliness:* The file has no date field. It is a static snapshot, and we did not verify when OpenFlights last updated it. Airport locations change rarely, so the risk is low for this project.
+
+**Weather (NOAA LCD, station USW00094846, 11,977 rows, 125 columns).**
+- *Completeness:* The file covers one station. Of 1,343 January rows, 32 have none of our four fields (temperature, precipitation, wind speed, visibility). They are daily and monthly summary rows. `HourlyPrecipitation` is blank in 68.1% of January rows. We did not verify whether blank means no precipitation, so we keep it as missing.
+- *Accuracy:* `HourlyPrecipitation` holds text because 336 values are `T` (trace amount). Other fields are numeric and plausible: January temperatures range from -23.9 to 15.6, and the values appear to be metric (degrees C), though we did not check this against the NOAA documentation.
+- *Consistency:* Report types are mixed (FM-15 736, FM-16 334, FM-12 241, SOD 31, SOM 1), and 62 January rows share a timestamp because a daily summary row sits next to an hourly row. There are no exact duplicates.
+- *Timeliness:* The file spans January to November 2026, so 10,634 rows fall outside our period. Within January, 738 of 744 hours (99.2%) have at least one reading.
+
+### Is integration feasible?
+
+Yes. The join key between flights and airports is `ORIGIN = iata`, and ORD exists exactly once in the airports file. Flight and weather dates overlap fully (2026-01-01 to 2026-01-31). Following the integration rule (each flight gets the most recent weather reading before its scheduled departure), 98.9% of the 25,131 ORD flights have a reading within the previous 60 minutes and 100% have one within the previous 3 hours. 23,934 flights have both a delay value and a reading within 60 minutes (24,222 within 3 hours), which is the usable analysis sample. This assumes that BTS scheduled times and NOAA times are both local time at O'Hare. We have not independently verified that assumption.
+
+### Post-integration assessment
+
+TODO (fill in after the merged file is ready): repeat the four-criteria checks on the merged dataset, report the row count, the share of rows with a weather match, and any new missing or inconsistent values introduced by the merge.
+
 ## Data Cleaning
+
+Cleaning is done by [`scripts/03_clean.py`](scripts/03_clean.py), which reads `data/raw/` and writes the cleaned files to [`data/clean/`](data/clean/). Each step and its row counts are logged in [`results/cleaning_log.csv`](results/cleaning_log.csv). The first version of these steps was prototyped in the notebook `clean_datasets.ipynb`. We turned them into a script and checked that, run on the raw files, it produces outputs identical to the notebook's cleaned files. Decisions are also explained in [`DATA_CLEANING_NOTES.md`](DATA_CLEANING_NOTES.md).
+
+### Operations and the issue each one fixes
+
+| Dataset | Operation | Issue found in the assessment | Rows before, after |
+|---|---|---|---|
+| Flights | Parse `FL_DATE` to a date and strip and uppercase `ORIGIN` | `FL_DATE` is non-ISO text in all 544,003 rows | 544,003, 544,003 |
+| Flights | Keep only ORD departures from 2026-01-01 to 2026-01-31 | File contains every US airport, but the project studies O'Hare | 544,003, 25,131 |
+| Flights | Drop exact duplicate rows | Safeguard, no duplicates were found | 25,131, 25,131 |
+| Airports | Add column names and read `\N` as missing | The file has no header row and uses `\N` for missing values | 7,698, 7,698 |
+| Airports | Keep the ORD record only (with an assertion that exactly one exists) | 1,626 airports lack an IATA code, and the join needs a single row | 7,698, 1 |
+| Weather | Keep January 2026 | File covers January to November | 11,977, 1,343 |
+| Weather | Keep rows with at least one of the four weather fields | 32 summary rows (SOD, SOM) have no hourly reading and share timestamps with hourly rows | 1,343, 1,311 |
+| Weather | Keep 9 of 125 columns, drop duplicates, sort by time, add `iata = ORD` | Most columns are unused, and `iata` is the join key to airports | 1,311, 1,311 |
+
+### What we deliberately did not change
+
+- **Cancelled flights with a delay or departure time** (30 and 46 rows in the O'Hare data). We keep them as recorded and analysis should filter on `CANCELLED == 0`. Changing the values would hide how the source reports them.
+- **Extreme delays beyond 12 hours** (36 O'Hare rows, maximum 1,610 minutes). They look like genuine events, so we did not remove them.
+- **`T` (trace) in `HourlyPrecipitation`.** We keep the text value and convert it to a number in the analysis step, where we can state the assumption we use for traces.
+- **Missing precipitation and mixed report types.** We report them but do not fill or recode them, because we cannot tell whether a blank means zero.
+
+### Result
+
+The cleaned data contains 25,131 flights, 1 airport, and 1,311 weather observations in `data/clean/`. All cleaning steps can be reproduced by running `python scripts/03_clean.py` after `scripts/01_acquire.py` has placed the raw files in `data/raw/`.
 
 ## Findings
 
