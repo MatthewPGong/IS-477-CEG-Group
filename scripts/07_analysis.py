@@ -25,7 +25,7 @@ def build_findings(df):
 
     cohorts = {
         "delay_ge_60_or_cancelled": delay.ge(60) | cancelled,
-        "delay_le_60_non_cancelled": delay.le(60) & ~cancelled,
+        "delay_le_60_non_cancelled": delay.lt(60) & ~cancelled,
     }
 
     rows = []
