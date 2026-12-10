@@ -1,4 +1,3 @@
-# %%
 from pathlib import Path
 import json
 
@@ -23,7 +22,7 @@ def report(dataset, dimension, check, value, note=""):
 print("INPUT:", INPUT_PATH)
 print("RESULTS:", RESULTS_DIR)
 
-# %%
+
 flights = pd.read_csv(INPUT_PATH, low_memory=False)
 dataset = "integrated_flights"
 
@@ -103,7 +102,7 @@ expected_days = pd.date_range(dates.min(), dates.max())
 report(dataset, "timeliness", "days in range with no flights",
        len(expected_days.difference(dates.dropna().unique())))
 
-# %%
+
 csv_path = RESULTS_DIR / "integrated_quality_post_assessment.csv"
 json_path = RESULTS_DIR / "integrated_quality_post_assessment.json"
 
