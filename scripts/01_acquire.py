@@ -12,7 +12,6 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 CHECKSUMS = ROOT / "data" / "checksums.json"
 
-# One entry per raw file. url=None means the file must be committed manually.
 SOURCES = {
     "airports.dat": {
         "url": "https://raw.githubusercontent.com/jpatokal/openflights/master/data/airports.dat",
