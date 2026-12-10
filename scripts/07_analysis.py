@@ -157,19 +157,19 @@ def main():
     parser.add_argument(
         "--input",
         type=Path,
-        default=script_dir / "ord_jan2026_integrated.csv",
+        default=root / "data" / "integrated" / "ord_jan2026_integrated.csv",
         help="Input integrated flights CSV.",
     )
     parser.add_argument(
         "--figure",
         type=Path,
-        default=script_dir / "output.png",
+        default=root / "output.png",
         help="Path for the saved delay boxplot.",
     )
     parser.add_argument(
         "--table",
         type=Path,
-        default=script_dir / "results" / "findings_tables.csv",
+        default=root / "results" / "findings_tables.csv",
         help="Path for the computed findings table.",
     )
     args = parser.parse_args()
