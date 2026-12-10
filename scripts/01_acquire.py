@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 CHECKSUMS = ROOT / "data" / "checksums.json"
 
+BOX_URL = "https://uofi.box.com/shared/static/6ey4qu0rwg3zm39cbl1smtaun92lmtct.csv"
+
 SOURCES = {
     "airports.dat": {
         "url": "https://raw.githubusercontent.com/jpatokal/openflights/master/data/airports.dat",
@@ -22,7 +24,7 @@ SOURCES = {
         "note": "NOAA LCD, O'Hare station USW00094846, Jan-Nov 2026 (committed, 7 MB)",
     },
     "T_ONTIME_REPORTING.csv": {
-        "url": None,  # Box link requires manual download; see data/raw/T_ONTIME_REPORTING.md
+        "url": BOX_URL,  # Box shared link (file is over 50 MB); see data/raw/T_ONTIME_REPORTING.md
         "note": "BTS On-Time Performance, January 2026, all airports (stored on Box, >50MB)",
     },
 }
@@ -36,9 +38,30 @@ def sha256_of(path: Path) -> str:
     return h.hexdigest()
 
 
-def download(url: str, dest: Path) -> None:
+def download(url: str, dest: Path, expected: str = "") -> bool:
+    """Download url to dest. Return False (and leave no file) if the download fails,
+    returns a web page instead of data (e.g. a Box login page), or fails the checksum."""
     print(f"  downloading {url}")
-    urllib.request.urlretrieve(url, dest)
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    try:
+        urllib.request.urlretrieve(url, tmp)
+        with open(tmp, "rb") as f:
+            start = f.read(200).lstrip().lower()
+        if start.startswith(b"<!doctype html") or start.startswith(b"<html"):
+            print("  download returned a web page, not the data file")
+            tmp.unlink()
+            return False
+        if expected and sha256_of(tmp) != expected:
+            print("  downloaded file does not match the expected checksum")
+            tmp.unlink()
+            return False
+        tmp.replace(dest)
+        return True
+    except Exception as err:
+        print(f"  download failed: {err}")
+        if tmp.exists():
+            tmp.unlink()
+        return False
 
 
 def main() -> int:
@@ -51,11 +74,9 @@ def main() -> int:
         print(f"{name}: {info['note']}")
 
         if not path.exists():
-            if info["url"]:
-                download(info["url"], path)
-            else:
+            if not (info["url"] and download(info["url"], path, known.get(name, ""))):
                 print(f"  MISSING. Manually place the file at {path.relative_to(ROOT)} "
-                      f"(see README, Reproducing section).")
+                      f"(see data/raw/T_ONTIME_REPORTING.md and the README, Reproducing section).")
                 failed = True
                 continue
 
@@ -76,4 +97,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-    
