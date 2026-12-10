@@ -3,11 +3,10 @@
 
 Run from the repo root:  python scripts/02_assess_quality.py
 """
-# %% Cell 1: setup, paths, helpers
+# setup, paths, helpers
 from pathlib import Path
 
 import pandas as pd
-
 
 def find_root() -> Path:
     try:
@@ -18,7 +17,6 @@ def find_root() -> Path:
             if (p / "scripts").is_dir():
                 return p
         raise SystemExit("Open the repo root folder in VS Code first.")
-
 
 ROOT = find_root()
 RAW = ROOT / "data" / "raw"
@@ -31,7 +29,6 @@ INPUTS = {
     "weather": (RAW / "noaa_lcd_ord_2026.csv", ROOT / "weather_ord_jan2026_clean.csv"),
 }
 
-
 def pick(name: str) -> Path:
     raw, cleaned = INPUTS[name]
     if raw.exists():
@@ -40,19 +37,16 @@ def pick(name: str) -> Path:
           f"{cleaned.name}. Results are NOT a pre-cleaning assessment.")
     return cleaned
 
-
 RESULTS = []
-
 
 def report(dataset, dimension, check, value, note=""):
     RESULTS.append({"dataset": dataset, "dimension": dimension,
                     "check": check, "value": value, "note": note})
     print(f"[{dataset}/{dimension}] {check}: {value}" + (f"  ({note})" if note else ""))
 
-
 print("ROOT:", ROOT)
 
-# %% Cell 2: flights - completeness, accuracy, consistency, timeliness
+# flights - completeness, accuracy, consistency, timeliness
 D = "flights"
 FLIGHTS_PATH = pick(D)
 flights = pd.read_csv(FLIGHTS_PATH, low_memory=False)
@@ -109,8 +103,7 @@ expected_days = pd.date_range(dates.min(), dates.max())
 report(D, "timeliness", "days in range with no flights",
        len(expected_days.difference(dates.dropna().unique())))
 
-
-# %% Cell 3: airports - completeness, accuracy, consistency, timeliness
+# airports - completeness, accuracy, consistency, timeliness
 D = "airports"
 AIRPORTS_PATH = pick(D)
 AIRPORT_COLS = ["airport_id", "name", "city", "country", "iata", "icao", "latitude",
@@ -149,8 +142,7 @@ report(D, "consistency", "iata with stray spaces or lowercase", int((iata != iat
 report(D, "timeliness", "date field in the file", "none",
        "static snapshot; last update of OpenFlights not verified, airport locations rarely change")
 
-
-# %% Cell 4: weather - completeness, accuracy, consistency, timeliness
+# weather - completeness, accuracy, consistency, timeliness
 D = "weather"
 WEATHER_PATH = pick(D)
 weather = pd.read_csv(WEATHER_PATH, low_memory=False)
@@ -193,8 +185,7 @@ report(D, "timeliness", "rows outside January 2026", f"{len(weather) - len(jan):
 hourly = jan.loc[~no_reading, "DATE"].dt.floor("h").nunique()
 report(D, "timeliness", "January hours with at least one reading", f"{hourly} of 744 ({hourly / 744:.1%})")
 
-
-# %% Cell 5: pre-integration feasibility (can the three datasets be joined?)
+# pre-integration feasibility (can the three datasets be joined?)
 D = "integration"
 ORD_FLIGHTS = flights[flights["ORIGIN"].astype(str).str.strip().str.upper().eq("ORD")].copy()
 report(D, "feasibility", "flights in the file / departing ORD", f"{len(flights):,} / {len(ORD_FLIGHTS):,}")
@@ -219,8 +210,7 @@ for label, tol in [("60 min", "60min"), ("90 min", "90min")]:
     report(D, "feasibility", f"flights with delay value AND a weather reading in the {label} before departure",
            f"{int((merged['obs_time'].notna() & merged['DEP_DELAY'].notna()).sum()):,}")
 
-
-# %% Cell 6: save the results table
+# save the results table
 RESULTS_DIR.mkdir(exist_ok=True)
 out = pd.DataFrame(RESULTS)
 out.to_csv(RESULTS_DIR / "quality_assessment_pre_integration.csv", index=False)
