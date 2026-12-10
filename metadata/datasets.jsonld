@@ -1,12 +1,48 @@
 {
-  "@context": "https://schema.org",
-  "@type": "DataCatalog",
-  "name": "O'Hare flight and weather source datasets",
+  "@context": [
+    "https://schema.org",
+    {
+      "dcat": "http://www.w3.org/ns/dcat#",
+      "dct": "http://purl.org/dc/terms/",
+      "vcard": "http://www.w3.org/2006/vcard/ns#"
+    }
+  ],
+  "@type": [
+    "DataCatalog",
+    "dcat:Catalog"
+  ],
+  "name": "O'Hare flight and weather datasets",
   "dataset": [
     {
-      "@type": "Dataset",
+      "@type": [
+        "Dataset",
+        "dcat:Dataset"
+      ],
       "name": "BTS O'Hare departures, January 2026",
+      "dct:title": "BTS O'Hare departures, January 2026",
       "description": "Scheduled departures from ORD, including canceled flights.",
+      "dct:description": "Scheduled departures from ORD, including canceled flights.",
+      "identifier": "https://github.com/MatthewPGong/IS-477-CEG-Group/blob/main/data/clean/flights_ord_jan2026_clean.csv",
+      "dct:identifier": "https://github.com/MatthewPGong/IS-477-CEG-Group/blob/main/data/clean/flights_ord_jan2026_clean.csv",
+      "keywords": [
+        "flight delays",
+        "O'Hare",
+        "BTS on-time performance",
+        "cancellations"
+      ],
+      "dcat:keyword": [
+        "flight delays",
+        "O'Hare",
+        "BTS on-time performance",
+        "cancellations"
+      ],
+      "license": "U.S. federal government data (BTS); no separate license stated by the source",
+      "dct:license": "U.S. federal government data (BTS); no separate license stated by the source",
+      "dcat:contactPoint": {
+        "@type": "vcard:Kind",
+        "vcard:fn": "IS 477 CEG Group (Matthew Gong, Alex Von Holten, Saanvi Sharma, Inseo Song)",
+        "vcard:hasURL": "https://github.com/MatthewPGong/IS-477-CEG-Group"
+      },
       "isBasedOn": "https://transtats.bts.gov/ontime/",
       "spatialCoverage": {
         "@type": "Place",
@@ -135,9 +171,35 @@
       ]
     },
     {
-      "@type": "Dataset",
+      "@type": [
+        "Dataset",
+        "dcat:Dataset"
+      ],
       "name": "OpenFlights O'Hare airport information",
+      "dct:title": "OpenFlights O'Hare airport information",
       "description": "Airport identifiers, coordinates, and time zone for ORD.",
+      "dct:description": "Airport identifiers, coordinates, and time zone for ORD.",
+      "identifier": "https://github.com/MatthewPGong/IS-477-CEG-Group/blob/main/data/clean/airports_ord_clean.csv",
+      "dct:identifier": "https://github.com/MatthewPGong/IS-477-CEG-Group/blob/main/data/clean/airports_ord_clean.csv",
+      "keywords": [
+        "airports",
+        "OpenFlights",
+        "IATA code",
+        "time zone"
+      ],
+      "dcat:keyword": [
+        "airports",
+        "OpenFlights",
+        "IATA code",
+        "time zone"
+      ],
+      "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "dct:license": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "dcat:contactPoint": {
+        "@type": "vcard:Kind",
+        "vcard:fn": "IS 477 CEG Group (Matthew Gong, Alex Von Holten, Saanvi Sharma, Inseo Song)",
+        "vcard:hasURL": "https://github.com/MatthewPGong/IS-477-CEG-Group"
+      },
       "isBasedOn": "https://openflights.org/data.php",
       "spatialCoverage": {
         "@type": "Place",
@@ -200,9 +262,37 @@
       ]
     },
     {
-      "@type": "Dataset",
+      "@type": [
+        "Dataset",
+        "dcat:Dataset"
+      ],
       "name": "NOAA O'Hare weather, January 2026",
+      "dct:title": "NOAA O'Hare weather, January 2026",
       "description": "LCDv2 observations from station USW00094846.",
+      "dct:description": "LCDv2 observations from station USW00094846.",
+      "identifier": "https://github.com/MatthewPGong/IS-477-CEG-Group/blob/main/data/clean/weather_ord_jan2026_clean.csv",
+      "dct:identifier": "https://github.com/MatthewPGong/IS-477-CEG-Group/blob/main/data/clean/weather_ord_jan2026_clean.csv",
+      "keywords": [
+        "weather",
+        "NOAA",
+        "local climatological data",
+        "visibility",
+        "precipitation"
+      ],
+      "dcat:keyword": [
+        "weather",
+        "NOAA",
+        "local climatological data",
+        "visibility",
+        "precipitation"
+      ],
+      "license": "Public domain (NOAA NCEI Open Data Policy)",
+      "dct:license": "Public domain (NOAA NCEI Open Data Policy)",
+      "dcat:contactPoint": {
+        "@type": "vcard:Kind",
+        "vcard:fn": "IS 477 CEG Group (Matthew Gong, Alex Von Holten, Saanvi Sharma, Inseo Song)",
+        "vcard:hasURL": "https://github.com/MatthewPGong/IS-477-CEG-Group"
+      },
       "isBasedOn": "https://www.ncei.noaa.gov/products/land-based-station/local-climatological-data",
       "spatialCoverage": {
         "@type": "Place",
@@ -279,6 +369,313 @@
           "@type": "PropertyValue",
           "name": "column_count",
           "value": 9
+        }
+      ]
+    },
+    {
+      "@type": [
+        "Dataset",
+        "dcat:Dataset"
+      ],
+      "name": "ORD flights integrated with airport and weather data, January 2026",
+      "dct:title": "ORD flights integrated with airport and weather data, January 2026",
+      "description": "Cleaned ORD departures joined to the OpenFlights airport record (ORIGIN = iata) and the most recent hourly NOAA report before scheduled departure (90 minute tolerance). Built by scripts/04_integrate.py.",
+      "dct:description": "Cleaned ORD departures joined to the OpenFlights airport record (ORIGIN = iata) and the most recent hourly NOAA report before scheduled departure (90 minute tolerance). Built by scripts/04_integrate.py.",
+      "identifier": "https://github.com/MatthewPGong/IS-477-CEG-Group/blob/main/data/integrated/ord_jan2026_integrated.csv",
+      "dct:identifier": "https://github.com/MatthewPGong/IS-477-CEG-Group/blob/main/data/integrated/ord_jan2026_integrated.csv",
+      "keywords": [
+        "data integration",
+        "flight delays",
+        "weather",
+        "O'Hare"
+      ],
+      "dcat:keyword": [
+        "data integration",
+        "flight delays",
+        "weather",
+        "O'Hare"
+      ],
+      "license": "Derived from the three datasets above; see the Licenses section of the README",
+      "dct:license": "Derived from the three datasets above; see the Licenses section of the README",
+      "dcat:contactPoint": {
+        "@type": "vcard:Kind",
+        "vcard:fn": "IS 477 CEG Group (Matthew Gong, Alex Von Holten, Saanvi Sharma, Inseo Song)",
+        "vcard:hasURL": "https://github.com/MatthewPGong/IS-477-CEG-Group"
+      },
+      "isBasedOn": [
+        "https://transtats.bts.gov/ontime/",
+        "https://openflights.org/data.php",
+        "https://www.ncei.noaa.gov/products/land-based-station/local-climatological-data"
+      ],
+      "variableMeasured": [
+        {
+          "@type": "PropertyValue",
+          "name": "FL_DATE",
+          "description": "Scheduled flight date.",
+          "unitText": "calendar date"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "OP_UNIQUE_CARRIER",
+          "description": "BTS carrier code.",
+          "unitText": "code"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "OP_CARRIER_FL_NUM",
+          "description": "Carrier flight number.",
+          "unitText": "identifier"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "ORIGIN_AIRPORT_ID",
+          "description": "BTS origin airport ID.",
+          "unitText": "identifier"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "ORIGIN_AIRPORT_SEQ_ID",
+          "description": "BTS origin airport ID for a version of its attributes.",
+          "unitText": "identifier"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "ORIGIN_CITY_MARKET_ID",
+          "description": "BTS origin city-market ID.",
+          "unitText": "identifier"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "ORIGIN",
+          "description": "Origin airport IATA code.",
+          "unitText": "code"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "DEST_AIRPORT_ID",
+          "description": "BTS destination airport ID.",
+          "unitText": "identifier"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "DEST_AIRPORT_SEQ_ID",
+          "description": "BTS destination airport ID for a version of its attributes.",
+          "unitText": "identifier"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "DEST_CITY_MARKET_ID",
+          "description": "BTS destination city-market ID.",
+          "unitText": "identifier"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "DEST",
+          "description": "Destination airport IATA code.",
+          "unitText": "code"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "CRS_DEP_TIME",
+          "description": "Scheduled local departure time, such as 700 for 07:00.",
+          "unitText": "HHMM"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "DEP_TIME",
+          "description": "Actual local departure time.",
+          "unitText": "HHMM"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "DEP_DELAY",
+          "description": "Actual minus scheduled departure time; negative means early.",
+          "unitText": "minutes"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "DEP_DEL15",
+          "description": "1 means departure delay of at least 15 minutes; 0 means below 15.",
+          "unitText": "binary code"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "CANCELLED",
+          "description": "1 means canceled; 0 means not canceled.",
+          "unitText": "binary code"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "CANCELLATION_CODE",
+          "description": "BTS reason for cancellation.",
+          "unitText": "code"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "sched_dep",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "sched_hour",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "obs_time",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "obs_report_type",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "temp_c",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "wind_ms",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "visibility_km",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "precip_mm",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "precip_reported",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "precip_trace",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "obs_lag_min",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "airport_name",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "airport_lat",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "airport_lon",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "airport_tz",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "sched_deps_in_hour",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "sched_deps_in_day",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "cancelled",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "weather_cancelled",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "delayed_15",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "low_visibility",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "precip_any",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "strong_wind",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "poor_weather",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "dep_hour",
+          "description": "Merged or derived column, see scripts/04_integrate.py.",
+          "unitText": "see script"
+        }
+      ],
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "../data/integrated/ord_jan2026_integrated.csv"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "row_count",
+          "value": 25131
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "column_count",
+          "value": 42
         }
       ]
     }

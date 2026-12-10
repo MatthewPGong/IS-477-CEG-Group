@@ -1,33 +1,75 @@
 dataset,column,description,unit_or_format,inferred_pandas_dtype,missing_count
-flights_ord_jan2026_clean.csv,FL_DATE,Scheduled flight date.,calendar date,object,0
-flights_ord_jan2026_clean.csv,OP_UNIQUE_CARRIER,BTS carrier code.,code,object,0
+flights_ord_jan2026_clean.csv,FL_DATE,Scheduled flight date.,calendar date,str,0
+flights_ord_jan2026_clean.csv,OP_UNIQUE_CARRIER,BTS carrier code.,code,str,0
 flights_ord_jan2026_clean.csv,OP_CARRIER_FL_NUM,Carrier flight number.,identifier,int64,0
 flights_ord_jan2026_clean.csv,ORIGIN_AIRPORT_ID,BTS origin airport ID.,identifier,int64,0
 flights_ord_jan2026_clean.csv,ORIGIN_AIRPORT_SEQ_ID,BTS origin airport ID for a version of its attributes.,identifier,int64,0
 flights_ord_jan2026_clean.csv,ORIGIN_CITY_MARKET_ID,BTS origin city-market ID.,identifier,int64,0
-flights_ord_jan2026_clean.csv,ORIGIN,Origin airport IATA code.,code,object,0
+flights_ord_jan2026_clean.csv,ORIGIN,Origin airport IATA code.,code,str,0
 flights_ord_jan2026_clean.csv,DEST_AIRPORT_ID,BTS destination airport ID.,identifier,int64,0
 flights_ord_jan2026_clean.csv,DEST_AIRPORT_SEQ_ID,BTS destination airport ID for a version of its attributes.,identifier,int64,0
 flights_ord_jan2026_clean.csv,DEST_CITY_MARKET_ID,BTS destination city-market ID.,identifier,int64,0
-flights_ord_jan2026_clean.csv,DEST,Destination airport IATA code.,code,object,0
+flights_ord_jan2026_clean.csv,DEST,Destination airport IATA code.,code,str,0
 flights_ord_jan2026_clean.csv,CRS_DEP_TIME,"Scheduled local departure time, such as 700 for 07:00.",HHMM,int64,0
 flights_ord_jan2026_clean.csv,DEP_TIME,Actual local departure time.,HHMM,float64,893
 flights_ord_jan2026_clean.csv,DEP_DELAY,Actual minus scheduled departure time; negative means early.,minutes,float64,909
 flights_ord_jan2026_clean.csv,DEP_DEL15,1 means departure delay of at least 15 minutes; 0 means below 15.,binary code,float64,909
 flights_ord_jan2026_clean.csv,CANCELLED,1 means canceled; 0 means not canceled.,binary code,float64,0
-flights_ord_jan2026_clean.csv,CANCELLATION_CODE,BTS reason for cancellation.,code,object,24192
-airports_ord_clean.csv,iata,Three-letter airport IATA code.,code,object,0
-airports_ord_clean.csv,icao,Four-letter airport ICAO code.,code,object,0
-airports_ord_clean.csv,name,Airport name.,text,object,0
+flights_ord_jan2026_clean.csv,CANCELLATION_CODE,BTS reason for cancellation.,code,str,24192
+airports_ord_clean.csv,iata,Three-letter airport IATA code.,code,str,0
+airports_ord_clean.csv,icao,Four-letter airport ICAO code.,code,str,0
+airports_ord_clean.csv,name,Airport name.,text,str,0
 airports_ord_clean.csv,latitude,Airport latitude; positive means north.,decimal degrees,float64,0
 airports_ord_clean.csv,longitude,Airport longitude; negative means west.,decimal degrees,float64,0
-airports_ord_clean.csv,timezone,"IANA time zone, such as America/Chicago.",time zone,object,0
-weather_ord_jan2026_clean.csv,iata,Three-letter airport IATA code.,code,object,0
-weather_ord_jan2026_clean.csv,STATION,NOAA weather station identifier.,identifier,object,0
-weather_ord_jan2026_clean.csv,DATE,Original weather observation timestamp; verify time basis during integration.,date and time,object,0
-weather_ord_jan2026_clean.csv,REPORT_TYPE,NOAA weather report-type code.,code,object,0
+airports_ord_clean.csv,timezone,"IANA time zone, such as America/Chicago.",time zone,str,0
+weather_ord_jan2026_clean.csv,iata,Three-letter airport IATA code.,code,str,0
+weather_ord_jan2026_clean.csv,STATION,NOAA weather station identifier.,identifier,str,0
+weather_ord_jan2026_clean.csv,DATE,Original weather observation timestamp; verify time basis during integration.,date and time,str,0
+weather_ord_jan2026_clean.csv,REPORT_TYPE,NOAA weather report-type code.,code,str,0
 weather_ord_jan2026_clean.csv,SOURCE,NOAA observation source code.,code,float64,0
 weather_ord_jan2026_clean.csv,HourlyDryBulbTemperature,Dry-bulb air temperature.,degrees Celsius,float64,0
-weather_ord_jan2026_clean.csv,HourlyPrecipitation,Hourly precipitation; T means trace and blank means missing or unreported.,millimeters or trace code,object,883
+weather_ord_jan2026_clean.csv,HourlyPrecipitation,Hourly precipitation; T means trace and blank means missing or unreported.,millimeters or trace code,str,883
 weather_ord_jan2026_clean.csv,HourlyWindSpeed,Wind speed.,meters per second,float64,0
 weather_ord_jan2026_clean.csv,HourlyVisibility,Horizontal visibility.,kilometers,float64,0
+ord_jan2026_integrated.csv,FL_DATE,Scheduled flight date.,calendar date,str,0
+ord_jan2026_integrated.csv,OP_UNIQUE_CARRIER,BTS carrier code.,code,str,0
+ord_jan2026_integrated.csv,OP_CARRIER_FL_NUM,Carrier flight number.,identifier,int64,0
+ord_jan2026_integrated.csv,ORIGIN_AIRPORT_ID,BTS origin airport ID.,identifier,int64,0
+ord_jan2026_integrated.csv,ORIGIN_AIRPORT_SEQ_ID,BTS origin airport ID for a version of its attributes.,identifier,int64,0
+ord_jan2026_integrated.csv,ORIGIN_CITY_MARKET_ID,BTS origin city-market ID.,identifier,int64,0
+ord_jan2026_integrated.csv,ORIGIN,Origin airport IATA code.,code,str,0
+ord_jan2026_integrated.csv,DEST_AIRPORT_ID,BTS destination airport ID.,identifier,int64,0
+ord_jan2026_integrated.csv,DEST_AIRPORT_SEQ_ID,BTS destination airport ID for a version of its attributes.,identifier,int64,0
+ord_jan2026_integrated.csv,DEST_CITY_MARKET_ID,BTS destination city-market ID.,identifier,int64,0
+ord_jan2026_integrated.csv,DEST,Destination airport IATA code.,code,str,0
+ord_jan2026_integrated.csv,CRS_DEP_TIME,"Scheduled local departure time, such as 700 for 07:00.",HHMM,int64,0
+ord_jan2026_integrated.csv,DEP_TIME,Actual local departure time.,HHMM,float64,893
+ord_jan2026_integrated.csv,DEP_DELAY,Actual minus scheduled departure time; negative means early.,minutes,float64,909
+ord_jan2026_integrated.csv,DEP_DEL15,1 means departure delay of at least 15 minutes; 0 means below 15.,binary code,float64,909
+ord_jan2026_integrated.csv,CANCELLED,1 means canceled; 0 means not canceled.,binary code,float64,0
+ord_jan2026_integrated.csv,CANCELLATION_CODE,BTS reason for cancellation.,code,str,24192
+ord_jan2026_integrated.csv,sched_dep,"Merged or derived column, see scripts/04_integrate.py.",see script,str,0
+ord_jan2026_integrated.csv,sched_hour,"Merged or derived column, see scripts/04_integrate.py.",see script,str,0
+ord_jan2026_integrated.csv,obs_time,"Merged or derived column, see scripts/04_integrate.py.",see script,str,166
+ord_jan2026_integrated.csv,obs_report_type,"Merged or derived column, see scripts/04_integrate.py.",see script,str,166
+ord_jan2026_integrated.csv,temp_c,"Merged or derived column, see scripts/04_integrate.py.",see script,float64,166
+ord_jan2026_integrated.csv,wind_ms,"Merged or derived column, see scripts/04_integrate.py.",see script,float64,166
+ord_jan2026_integrated.csv,visibility_km,"Merged or derived column, see scripts/04_integrate.py.",see script,float64,166
+ord_jan2026_integrated.csv,precip_mm,"Merged or derived column, see scripts/04_integrate.py.",see script,float64,166
+ord_jan2026_integrated.csv,precip_reported,"Merged or derived column, see scripts/04_integrate.py.",see script,object,166
+ord_jan2026_integrated.csv,precip_trace,"Merged or derived column, see scripts/04_integrate.py.",see script,object,166
+ord_jan2026_integrated.csv,obs_lag_min,"Merged or derived column, see scripts/04_integrate.py.",see script,float64,166
+ord_jan2026_integrated.csv,airport_name,"Merged or derived column, see scripts/04_integrate.py.",see script,str,0
+ord_jan2026_integrated.csv,airport_lat,"Merged or derived column, see scripts/04_integrate.py.",see script,float64,0
+ord_jan2026_integrated.csv,airport_lon,"Merged or derived column, see scripts/04_integrate.py.",see script,float64,0
+ord_jan2026_integrated.csv,airport_tz,"Merged or derived column, see scripts/04_integrate.py.",see script,str,0
+ord_jan2026_integrated.csv,sched_deps_in_hour,"Merged or derived column, see scripts/04_integrate.py.",see script,int64,0
+ord_jan2026_integrated.csv,sched_deps_in_day,"Merged or derived column, see scripts/04_integrate.py.",see script,int64,0
+ord_jan2026_integrated.csv,cancelled,"Merged or derived column, see scripts/04_integrate.py.",see script,bool,0
+ord_jan2026_integrated.csv,weather_cancelled,"Merged or derived column, see scripts/04_integrate.py.",see script,bool,0
+ord_jan2026_integrated.csv,delayed_15,"Merged or derived column, see scripts/04_integrate.py.",see script,bool,0
+ord_jan2026_integrated.csv,low_visibility,"Merged or derived column, see scripts/04_integrate.py.",see script,object,166
+ord_jan2026_integrated.csv,precip_any,"Merged or derived column, see scripts/04_integrate.py.",see script,object,166
+ord_jan2026_integrated.csv,strong_wind,"Merged or derived column, see scripts/04_integrate.py.",see script,object,166
+ord_jan2026_integrated.csv,poor_weather,"Merged or derived column, see scripts/04_integrate.py.",see script,object,166
+ord_jan2026_integrated.csv,dep_hour,"Merged or derived column, see scripts/04_integrate.py.",see script,int64,0
