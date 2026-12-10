@@ -2,7 +2,7 @@
 import pandas as pd
 
 # %%
-pd.read_csv("data/integrated/ord_jan2026_integrated.csv")
+df = pd.read_csv("data/integrated/ord_jan2026_integrated.csv")
 
 # %%
 df
