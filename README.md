@@ -16,7 +16,7 @@ Our research question is: how do weather conditions relate to departure delays a
 
 We integrate three datasets, none from Kaggle. The first is the Bureau of Transportation Statistics (BTS) Reporting Carrier On-Time Performance data, which contains flight-level records of scheduled and actual departure times, delay minutes, and cancellations with a reason code. It is our main dataset, and it also lets us measure traffic as the number of scheduled departures per hour. The second is OpenFlights airport data, which provides coordinates and time zones and links BTS airport codes to a weather station. The third is NOAA's Local Climatological Data, which provides hourly temperature, precipitation, wind speed, and visibility observations at the O'Hare weather station (USW00094846). We join each flight to the most recent weather observation before its scheduled departure, and we join traffic by date and hour. The raw BTS file holds 544,003 flights from 341 origin airports, of which 25,131 depart from ORD. 
 
-[ADD FINDINGS HERE AFTER]
+We found that poor weather conditions at O'Hare International Airport did not necessarily mean that flights would be cancelled or delayed, but it did increase the chances of both of those things happening. The weather feature with the strongest overall effect on flight timeliness at O'Hare was rain; rain was present in 40% of significantly delayed or canceled flight departures compared to 20% in flights with no significant delays. This indicates that rain significantly increased the chances of delays and cancellations.
 
 ## Data Profile
 
