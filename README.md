@@ -122,7 +122,7 @@ Flights scheduled in what was classified as "poor weather" experienced significa
 
 ![output.png](output.png)
 
-This visualization shows that, although some flights may have avoided delays or cancellations, the likelihood of delays occurring was much greater. The 75th percentile of delays in poor weather is about 20 points higher than that bound is in good weather. 
+This visualization shows that, although some flights may have avoided delays or cancellations, the likelihood of delays occurring was much greater. The 75th percentile of delays in poor weather is about 25 points higher than that bound is in good weather. 
 
 One of the biggest increase in likelihood of a potential cancellation or significant delay occurred when there was precipitation. These flight delays and cancellations occurred at a rate 20 percentage points higher among cancellations and significant delays than it did in flights with no delays (40.56% vs. 19.30%). Precipitation was therefore one of the biggest specific culprit of delays. 
 
