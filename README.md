@@ -161,7 +161,7 @@ The whole pipeline runs with one command. It was tested end to end from a fresh 
 ### Steps
 
 1. **Get the code.** Download or clone this repository and open a terminal in its top folder.
-2. **Install the packages** (Python 3.9 or newer):
+2. **Install the packages** (Python 3.11 or newer):
    ```
    python3 -m pip install -r requirements.txt
    ```
