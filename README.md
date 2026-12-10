@@ -118,7 +118,7 @@ Among the 21,296 flights that were not cancelled or delayed by 60+ minutes, the 
 |Strong Wind|1437|6.75|
 |Poor Weather|5177|24.31|
 
-Flights scheduled in what was classified as "poor weather" experienced significant delays or cancellations 1760 out of 6937 times for a rate of 25.37%. Just 2,106 out of 18,044 flights in clear conditions were cancelled or significantly delayed, a rate of just 11.67%. You were about 2.2 times more likely to experience significant delays or cancellations at O'Hare in January 2026 when the weather was poor. This is further illustrated by the visualization below.
+Flights scheduled in what was classified as "poor weather" experienced significant delays or cancellations 1760 out of 6921 times for a rate of 25.43%. Just 2,106 out of 18,044 flights in clear conditions were cancelled or significantly delayed, a rate of just 11.67%. You were about 2.2 times more likely to experience significant delays or cancellations at O'Hare in January 2026 when the weather was poor. This is further illustrated by the visualization below.
 
 ![output.png](output.png)
 
