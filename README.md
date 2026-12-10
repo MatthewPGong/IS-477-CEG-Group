@@ -165,7 +165,7 @@ The whole pipeline runs with one command. It was tested end to end from a fresh 
    ```
    python3 -m pip install -r requirements.txt
    ```
-3. **Add the flight file.** The original BTS file is 57 MB, so it is stored on Box instead of GitHub. Download it from [this Box link](https://uofi.box.com/s/6ey4qu0rwg3zm39cbl1smtaun92lmtct) (also written in `data/raw/T_ONTIME_REPORTING.md`) and save it as `data/raw/T_ONTIME_REPORTING.csv`. Its SHA-256 checksum should start with `2563f92ba13c`, and `scripts/01_acquire.py` checks this for you.
+3. **Flight file (automatic).** The original BTS file is 57 MB, so it is stored on [Box](https://uofi.box.com/s/6ey4qu0rwg3zm39cbl1smtaun92lmtct) instead of GitHub. `scripts/01_acquire.py` downloads it to `data/raw/T_ONTIME_REPORTING.csv` and checks its SHA-256 checksum (it should start with `2563f92ba13c`), so no manual step is needed. If the download fails, for example because of network or Box access settings, the script prints a message and stops. In that case download the file from the Box link above, save it as `data/raw/T_ONTIME_REPORTING.csv`, and run again.
 4. **Run everything:**
    ```
    python3 run_all.py
@@ -183,7 +183,7 @@ The airport file `airports.dat` is downloaded from OpenFlights by `01_acquire.py
 | `02_assess_quality.py` | Quality assessment of the raw data | `results/quality_assessment_pre_integration.csv` |
 | `03_clean.py` | Cleans the three datasets | `data/clean/`, `results/cleaning_log.csv` |
 | `04_integrate.py` | Joins flights, airport and weather | `data/integrated/ord_jan2026_integrated.csv` |
-| `05_data_quality_post_assessment.py` | Quality assessment of the merged data | `data/integrated/results/integrated_quality_assessment.csv` |
+| `05_data_quality_post_assessment.py` | Quality assessment of the merged data | `results/integrated_quality_post_assessment.csv` |
 | `06_generate_metadata.py` | Data dictionary and DCAT-style metadata | `metadata/` |
 | `07_analysis.py` | Weather and delay comparison, figure | `output.png`, `results/findings_tables.csv` |
 
