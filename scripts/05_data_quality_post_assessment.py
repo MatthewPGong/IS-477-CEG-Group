@@ -4,7 +4,7 @@ import json
 
 import pandas as pd
 
-INPUT_PATH = Path(r"C:\Users\arvon\OneDrive\Datasets\IS 477\ord_jan2026_integrated.csv")
+INPUT_PATH = Path("data/integrated/ord_jan2026_integrated.csv")
 RESULTS_DIR = INPUT_PATH.parent / "results"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 RESULTS = []
