@@ -138,7 +138,7 @@ Plan early - This is more of a general lesson that could be applied to projects 
 
 Some areas of potential future work include the following:
 
-Comparing more airpots - Our original project scope had us considering more airports, however, we realized this would be too much to handle with our current project. Thus, this may be an area to explore in the future, performing analysis on other airport locations and combining their findings with the one that we did in this project.
+Comparing more airports - Our original project scope had us considering more airports, however, we realized this would be too much to handle with our current project. Thus, this may be an area to explore in the future, performing analysis on other airport locations and combining their findings with the one that we did in this project.
 
 Cover a wider range of time - January 2026 was the scope of our time for the datasets and analysis that we performed. However, it is clear that January 2026 is not a complete comprehensive timeline, and the scope can definitely be expanded to a much wider range of data analysis, to provided clearer and more accurate conclusions. It would be a good idea to perform data analysis, for example, of the year round traffic of an airport, that encapsulates more months and considers yearly impact. This is a possible area of improvement in the future.
 
