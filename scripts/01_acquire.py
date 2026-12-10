@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 CHECKSUMS = ROOT / "data" / "checksums.json"
 
-BOX_URL = "https://uofi.box.com/shared/static/6ey4qu0rwg3zm39cbl1smtaun92lmtct.csv"
+BOX_URL = "https://uofi.app.box.com/index.php?rm=box_download_shared_file&shared_name=6ey4qu0rwg3zm39cbl1smtaun92lmtct&file_id=f_2636508474307"
 
 SOURCES = {
     "airports.dat": {
