@@ -51,7 +51,7 @@ weather,accuracy,temperature min / max in January,-23.9 / 15.6,
 weather,consistency,fully duplicated rows,0,
 weather,consistency,January rows sharing station and timestamp,62,daily summary rows (SOD/SOM) share a timestamp with an hourly row
 weather,consistency,report types in January,"{'FM-15': 736, 'FM-16': 334, 'FM-12': 241, 'SOD': 31, 'SOM': 1}","mixed sources: FM-15 routine, FM-16 special, FM-12 synoptic, SOD/SOM summaries"
-weather,consistency,precipitation column dtype,object,text because of T and flag values
+weather,consistency,precipitation column dtype,str,text because of T and flag values
 weather,timeliness,DATE unparseable,0,
 weather,timeliness,DATE range in file,2026-01-01 to 2026-11-30,file covers more than the project period
 weather,timeliness,rows outside January 2026,"10,634",
@@ -59,5 +59,7 @@ weather,timeliness,January hours with at least one reading,738 of 744 (99.2%),
 integration,feasibility,flights in the file / departing ORD,"544,003 / 25,131",
 integration,feasibility,ORD found in airports (join key ORIGIN = iata),True,
 integration,feasibility,flight dates vs weather dates,2026-01-01..2026-01-31 vs 2026-01-01..2026-01-31,
-integration,feasibility,ORD flights with a weather reading within 60 min of scheduled departure,99.9%,assumes BTS scheduled time and NOAA LCD time are both local time
-integration,feasibility,flights with delay value AND weather match (usable for analysis),"24,192",
+integration,feasibility,ORD flights with an hourly weather reading in the 60 min before scheduled departure,98.8%,assumes BTS scheduled time and NOAA LCD time are both local time
+integration,feasibility,flights with delay value AND a weather reading in the 60 min before departure,"23,924",
+integration,feasibility,ORD flights with an hourly weather reading in the 90 min before scheduled departure,99.3%,assumes BTS scheduled time and NOAA LCD time are both local time
+integration,feasibility,flights with delay value AND a weather reading in the 90 min before departure,"24,056",

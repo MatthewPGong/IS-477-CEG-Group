@@ -1,0 +1,16 @@
+analysis,group,measure,count,denominator,proportion,mean_delay_minutes,median_delay_minutes
+weather_prevalence,delay_ge_60_or_cancelled,low_visibility,696,3881.0,0.17933522288070086,,
+weather_prevalence,delay_ge_60_or_cancelled,precip_any,1574,3881.0,0.4055655758825045,,
+weather_prevalence,delay_ge_60_or_cancelled,strong_wind,396,3881.0,0.102035557845916,,
+weather_prevalence,delay_ge_60_or_cancelled,poor_weather,1760,3881.0,0.4534913682040711,,
+weather_prevalence,delay_ge_60_or_cancelled,clear_weather,2106,3881.0,0.5426436485441897,,
+weather_prevalence,delay_le_60_non_cancelled,low_visibility,1448,21250.0,0.06814117647058823,,
+weather_prevalence,delay_le_60_non_cancelled,precip_any,4101,21250.0,0.19298823529411765,,
+weather_prevalence,delay_le_60_non_cancelled,strong_wind,1430,21250.0,0.06729411764705882,,
+weather_prevalence,delay_le_60_non_cancelled,poor_weather,5161,21250.0,0.24287058823529412,,
+weather_prevalence,delay_le_60_non_cancelled,clear_weather,15938,21250.0,0.7500235294117648,,
+weather_prevalence,all_flights,clear_weather,18044,25131.0,0.7179976920934305,,
+weather_prevalence,combined_groups,delayed_or_cancelled_share_of_poor_weather,1760,6921.0,0.25429851177575497,,
+weather_prevalence,clear_weather,delayed_or_cancelled_share,2106,18044.0,0.11671469740634005,,
+departure_delay,clear,delay_summary,17690,,,17.92521198417185,-1.0
+departure_delay,poor_weather,delay_summary,6366,,,35.58718190386428,6.0
