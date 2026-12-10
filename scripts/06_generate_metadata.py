@@ -1,25 +1,14 @@
-"""Generate documentation for the three cleaned datasets.
-
-Run after cleaning:
-    python scripts/generate_metadata.py
-
-Requires pandas.
-Outputs:
-    metadata/data_dictionary.csv
-    metadata/datasets.jsonld
-"""
+"""Write a data dictionary and JSON-LD metadata for the cleaned datasets."""
 
 import json
 from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
-CLEAN = ROOT / "data" / "clean"
-OUTPUT = ROOT / "metadata"
-
-# Each cleaned dataset and its original source.
-DATASETS = {
+ROOT=Path(__file__).resolve().parents[1]
+CLEAN= ROOT/"data" /"clean"
+OUTPUT=ROOT/"metadata"
+DATASETS= {
     "flights_ord_jan2026_clean.csv": {
         "name": "BTS O'Hare departures, January 2026",
         "description": "Scheduled departures from ORD, including canceled flights.",
@@ -39,13 +28,11 @@ DATASETS = {
         ),
     },
 }
-
-# Column definitions and units for the cleaned source files.
 FIELDS = {
     "FL_DATE": ("Scheduled flight date.", "calendar date"),
-    "OP_UNIQUE_CARRIER": ("BTS carrier code.", "code"),
-    "OP_CARRIER_FL_NUM": ("Carrier flight number.", "identifier"),
-    "ORIGIN_AIRPORT_ID": ("BTS origin airport ID.", "identifier"),
+    "OP_UNIQUE_CARRIER":("BTS carrier code.", "code"),
+    "OP_CARRIER_FL_NUM":("Carrier flight number.", "identifier"),
+    "ORIGIN_AIRPORT_ID":("BTS origin airport ID.", "identifier"),
     "ORIGIN_AIRPORT_SEQ_ID": (
         "BTS origin airport ID for a version of its attributes.",
         "identifier",
@@ -98,26 +85,25 @@ FIELDS = {
 
 
 def main():
-    # Check inputs before generating any documentation.
     for filename in DATASETS:
-        if not (CLEAN / filename).is_file():
+        if not (CLEAN/filename).is_file():
             raise SystemExit(f"Missing data/clean/{filename}. Run cleaning first.")
 
-    dictionary_rows = []
-    metadata = []
+    dictionary_rows=[]
+    metadata=[]
 
     for filename, info in DATASETS.items():
-        path = CLEAN / filename
-        data = pd.read_csv(path, low_memory=False)
+        path= CLEAN/ filename
+        data= pd.read_csv(path, low_memory=False)
 
-        unknown_columns = set(data.columns) - set(FIELDS)
+        unknown_columns=set(data.columns) - set(FIELDS)
         if unknown_columns:
             raise SystemExit(
                 f"Add definitions for these columns in {filename}: "
                 f"{sorted(unknown_columns)}"
             )
 
-        variables = []
+        variables=[]
 
         for column in data.columns:
             description, unit = FIELDS[column]
@@ -130,7 +116,6 @@ def main():
                 "inferred_pandas_dtype": str(data[column].dtype),
                 "missing_count": int(data[column].isna().sum()),
             })
-
             variables.append({
                 "@type": "PropertyValue",
                 "name": column,
@@ -140,7 +125,7 @@ def main():
 
         metadata.append({
             "@type": "Dataset",
-            "name": info["name"],
+            "name":info["name"],
             "description": info["description"],
             "isBasedOn": info["source"],
             "spatialCoverage": {
@@ -181,7 +166,7 @@ def main():
         "dataset": metadata,
     }
 
-    (OUTPUT / "datasets.jsonld").write_text(
+    (OUTPUT/"datasets.jsonld").write_text(
         json.dumps(catalog, indent=2) + "\n",
         encoding="utf-8",
     )
