@@ -20,8 +20,6 @@ We found that poor weather conditions at O'Hare International Airport did not ne
 
 ## Data Profile
 
-## Data Profile
-
 For our project we used 3 datasets to study how the weather relates to flight delays and cancellations at Chicago O’Hare International Airport in January 2026.
 
 **Bureau of Transportation Statistics (BTS).** After filtering flights scheduled to depart from O’Hare in January 2026, we had 25,131 records and 17 columns. Each of the rows represents a scheduled flight and includes details like the airline, destination, scheduled and actual departure times, delay in minutes, and cancellation status. We used these records to calculate the cancellation rates and count scheduled departures by hour as a measure for the airport traffic.BTS makes the data publicly available and we did not find a separate license on the source page. The original file is stored on Box because of its size. [BTS source](https://transtats.bts.gov/ontime/) · [Raw flight file instructions](data/raw/T_ONTIME_REPORTING.md) · [Cleaned flight data](data/clean/flights_ord_jan2026_clean.csv)
@@ -34,44 +32,41 @@ We used flight records, airport information, and station readings for this proje
 
 ## Data Quality
 
-We assessed all three raw datasets against four criteria (accuracy, completeness, timeliness, consistency) with scripts/02_assess_quality.py. Every check and its result is saved in results/quality_assessment_pre_integration.csv (64 checks). The numbers below come from that file.
+We assessed all three raw datasets against four criteria (accuracy, completeness, timeliness, consistency) with [`scripts/02_assess_quality.py`](scripts/02_assess_quality.py). Every check and its result is saved in [`results/quality_assessment_pre_integration.csv`](results/quality_assessment_pre_integration.csv) (64 checks). The numbers below come from that file.
 
 ### Pre-integration assessment
 
-### Flights (BTS On-Time Performance, 544,003 rows, all US airports).
+**Flights (BTS On-Time Performance, 544,003 rows, all US airports).**
+- *Completeness:* `DEP_DELAY` is missing in 25,229 rows (4.6%), and `DEP_TIME` in 25,164. Every one of these belongs to a cancelled flight: no non-cancelled flight lacks a delay value. `CANCELLATION_CODE` is blank in 95.3% of rows, which is expected because only cancelled flights carry a code.
+- *Accuracy:* All `CRS_DEP_TIME` values are valid HHMM times, all origin and destination codes are three uppercase letters, and `DEP_DEL15` agrees with `DEP_DELAY >= 15` in every row. Delays range from -59 to 3,339 minutes, and 674 rows exceed 12 hours. These look like real but extreme events, so we flagged them instead of treating them as errors.
+- *Consistency:* There are no duplicate rows and no duplicate flights. Two problems exist. `FL_DATE` is stored as text such as `1/1/2026 12:00:00 AM` in all 544,003 rows, which is not ISO format. Also, 406 cancelled flights still have a `DEP_DELAY` value and 471 still have a `DEP_TIME`.
+- *Timeliness:* Dates run from 2026-01-01 to 2026-01-31 with no day missing, which matches the project period.
 
-Completeness: DEP_DELAY is missing in 25,229 rows (4.6%), and DEP_TIME in 25,164. Every one of these belongs to a cancelled flight: no non-cancelled flight lacks a delay value. CANCELLATION_CODE is blank in 95.3% of rows, which is expected because only cancelled flights carry a code.
-Accuracy: All CRS_DEP_TIME values are valid HHMM times, all origin and destination codes are three uppercase letters, and DEP_DEL15 agrees with DEP_DELAY >= 15 in every row. Delays range from -59 to 3,339 minutes, and 674 rows exceed 12 hours. These look like real but extreme events, so we flagged them instead of treating them as errors.
-Consistency: There are no duplicate rows and no duplicate flights. Two problems exist. FL_DATE is stored as text such as 1/1/2026 12:00:00 AM in all 544,003 rows, which is not ISO format. Also, 406 cancelled flights still have a DEP_DELAY value and 471 still have a DEP_TIME.
-Timeliness: Dates run from 2026-01-01 to 2026-01-31 with no day missing, which matches the project period.
+**Airports (OpenFlights, 7,698 rows).**
+- *Completeness:* 1,626 airports (21.1%) have no IATA code and 1,021 (13.3%) have no timezone. The O'Hare (ORD) record is complete.
+- *Accuracy:* All coordinates are in valid ranges. ORD sits at 41.9786, -87.9048, which matches the real location. One IATA code (`DU9`) is not three letters.
+- *Consistency:* There are no duplicate airport IDs or IATA codes, and ORD appears exactly once, which the join requires.
+- *Timeliness:* The file has no date field. It is a static snapshot, and we did not verify when OpenFlights last updated it. Airport locations change rarely, so the risk is low for this project.
 
-### Airports (OpenFlights, 7,698 rows).
-
-Completeness: 1,626 airports (21.1%) have no IATA code and 1,021 (13.3%) have no timezone. The O'Hare (ORD) record is complete.
-Accuracy: All coordinates are in valid ranges. ORD sits at 41.9786, -87.9048, which matches the real location. One IATA code (DU9) is not three letters.
-Consistency: There are no duplicate airport IDs or IATA codes, and ORD appears exactly once, which the join requires.
-Timeliness: The file has no date field. It is a static snapshot, and we did not verify when OpenFlights last updated it. Airport locations change rarely, so the risk is low for this project.
-
-### Weather (NOAA LCD, station USW00094846, 11,977 rows, 125 columns).
-
-Completeness: The file covers one station. Of 1,343 January rows, 32 have none of our four fields (temperature, precipitation, wind speed, visibility). They are daily and monthly summary rows. HourlyPrecipitation is blank in 68.1% of January rows. We did not verify whether blank means no precipitation, so we keep it as missing.
-Accuracy: HourlyPrecipitation holds text because 336 values are T (trace amount). Other fields are numeric and plausible: January temperatures range from -23.9 to 15.6, and the values appear to be metric (degrees C), though we did not check this against the NOAA documentation.
-Consistency: Report types are mixed (FM-15 736, FM-16 334, FM-12 241, SOD 31, SOM 1), and 62 January rows share a timestamp because a daily summary row sits next to an hourly row. There are no exact duplicates.
-Timeliness: The file spans January to November 2026, so 10,634 rows fall outside our period. Within January, 738 of 744 hours (99.2%) have at least one reading.
+**Weather (NOAA LCD, station USW00094846, 11,977 rows, 125 columns).**
+- *Completeness:* The file covers one station. Of 1,343 January rows, 32 have none of our four fields (temperature, precipitation, wind speed, visibility). They are daily and monthly summary rows. `HourlyPrecipitation` is blank in 68.1% of January rows. We did not verify whether blank means no precipitation, so we keep it as missing.
+- *Accuracy:* `HourlyPrecipitation` holds text because 336 values are `T` (trace amount). Other fields are numeric and plausible: January temperatures range from -23.9 to 15.6, and the values appear to be metric (degrees C), though we did not check this against the NOAA documentation.
+- *Consistency:* Report types are mixed (FM-15 736, FM-16 334, FM-12 241, SOD 31, SOM 1), and 62 January rows share a timestamp because a daily summary row sits next to an hourly row. There are no exact duplicates.
+- *Timeliness:* The file spans January to November 2026, so 10,634 rows fall outside our period. Within January, 738 of 744 hours (99.2%) have at least one reading.
 
 ### Is integration feasible?
 
-Yes. The join key between flights and airports is ORIGIN = iata, and ORD exists exactly once in the airports file. Flight and weather dates overlap fully (2026-01-01 to 2026-01-31). Under the integration rule (each flight gets the most recent hourly airport report, types FM-15 and FM-16, before its scheduled departure, with a 90-minute tolerance), 99.3% of the 25,131 ORD flights find a weather reading, and 24,056 of them also have a delay value. This assumes that BTS scheduled times and NOAA times are both local time at O'Hare. We have not independently verified that assumption.
+Yes. The join key between flights and airports is `ORIGIN = iata`, and ORD exists exactly once in the airports file. Flight and weather dates overlap fully (2026-01-01 to 2026-01-31). Under the integration rule (each flight gets the most recent hourly airport report, types FM-15 and FM-16, before its scheduled departure, with a 90-minute tolerance), 99.3% of the 25,131 ORD flights find a weather reading, and 24,056 of them also have a delay value. This assumes that BTS scheduled times and NOAA times are both local time at O'Hare. We have not independently verified that assumption.
 
 ### Post-integration assessment
 
-After the merge, scripts/05_data_quality_post_assessment.py repeats the four checks on data/integrated/ord_jan2026_integrated.csv and saves 37 checks to results/integrated_quality_post_assessment.csv. The first version was adapted from script 02 by Alex Von Holten, and Inseo Song added checks on the joins themselves.
+After the merge, [`scripts/05_data_quality_post_assessment.py`](scripts/05_data_quality_post_assessment.py) repeats the checks on [`data/integrated/ord_jan2026_integrated.csv`](data/integrated/ord_jan2026_integrated.csv). It was written by Alex Von Holten, adapted from script 02, and its 41 checks are saved to [`data/integrated/results/integrated_quality_assessment.csv`](data/integrated/results/integrated_quality_assessment.csv).
 
-Completeness: The merged file has 25,131 rows and 42 columns, the same row count as the cleaned flights, so no flight was lost or duplicated by the joins. 24,965 flights (99.3%) have a weather observation. The other 166 fall on 6 days with weather gaps and stay missing instead of being treated as good weather. Every flight has an airport record, and the 909 missing delay values are all cancelled flights. The usable analysis sample (not cancelled, has a delay, has weather) is 24,026 flights, which is 30 fewer than the 24,056 estimated before integration because those 30 are cancelled flights that kept a delay value.
-Accuracy: No weather observation is later than the scheduled departure. The median observation age is 23 minutes and the maximum is 90, which is the tolerance. All weather values are in plausible ranges, and CRS_DEP_TIME and the airport codes are still valid. Recomputing the derived flags (low_visibility, strong_wind, poor_weather, delayed_15), the scheduled departure timestamps and the hourly traffic counts from the stored values matches the file in every row.
-Consistency: There are no duplicate rows or flights, every cleaned flight appears exactly once, and FL_DATE is now ISO format in all rows. The 840 weather_cancelled rows equal the 840 flights with cancellation code B. The 30 cancelled flights with a delay value and the 46 with a departure time were carried over from cleaning, so the analysis filters on cancelled flights.
-Timeliness: All dates fall in January 2026. 132 flights (0.5%) use an observation older than 60 minutes, and 37.9% use one older than 30 minutes. Observations are hourly, so some lag is expected.
-Assumptions in the merge: A blank precipitation field is set to 0.0 mm, which affects 19,290 matched flights. We assume a blank means none was reported but did not verify this. The precip_any flag counts trace amounts as precipitation, and the FM-12 report type is dropped. Times are assumed to be local in both sources.
+- *Completeness:* The merged file has 25,131 rows and 42 columns. 166 flights (0.7%) have no weather observation, so all weather columns are missing for them and 24,965 flights (99.3%) are matched. The 909 missing `DEP_DELAY` values are all cancelled flights, because no non-cancelled flight lacks a delay. 893 flights have no `DEP_TIME`.
+- *Accuracy:* `CRS_DEP_TIME` is a valid time in every row, `DEP_DEL15` agrees with `DEP_DELAY >= 15` in every row, and all airport codes are valid three-letter codes. Delays range from -28 to 1,610 minutes, and 36 flights are more than 12 hours late, which we kept as genuine events. The O'Hare coordinates match the known location.
+- *Consistency:* There are no fully duplicated rows or duplicate flights, and `FL_DATE` is in ISO format in every row. There are no spaces or lowercase letters in `ORIGIN` or `DEST`. The 30 cancelled flights with a delay value and the 46 with a departure time were carried over from cleaning, so analysis should filter on `CANCELLED`.
+- *Timeliness:* All dates fall between 2026-01-01 and 2026-01-31, and every day in that range has flights.
+- *Assumptions in the merge:* A blank precipitation field is set to 0.0 mm. We assume a blank means none was reported but did not verify this. Times are assumed to be local in both sources.
 
 ## Data Cleaning
 
