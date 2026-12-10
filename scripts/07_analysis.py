@@ -150,7 +150,7 @@ def save_figure(delay, weather, output_path):
 
 
 def main():
-    script_dir = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(
         description="Analyze ORD flight delays by weather conditions."
     )
