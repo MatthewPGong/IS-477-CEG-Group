@@ -206,15 +206,18 @@ report(D, "feasibility", "flight dates vs weather dates",
 hhmm = ORD_FLIGHTS["CRS_DEP_TIME"].astype(int).astype(str).str.zfill(4)
 ORD_FLIGHTS["sched_dep"] = f_dates + pd.to_timedelta(hhmm.str[:2].astype(int), unit="h") \
     + pd.to_timedelta(hhmm.str[2:].astype(int), unit="m")
-obs = jan.loc[~no_reading, ["DATE"] + FIELDS].sort_values("DATE").rename(columns={"DATE": "obs_time"})
-merged = pd.merge_asof(ORD_FLIGHTS.dropna(subset=["sched_dep"]).sort_values("sched_dep"), obs,
-                       left_on="sched_dep", right_on="obs_time", direction="nearest",
-                       tolerance=pd.Timedelta("60min"))
-share = merged["obs_time"].notna().mean()
-report(D, "feasibility", "ORD flights with a weather reading within 60 min of scheduled departure",
-       f"{share:.1%}", "assumes BTS scheduled time and NOAA LCD time are both local time")
-report(D, "feasibility", "flights with delay value AND weather match (usable for analysis)",
-       f"{int((merged['obs_time'].notna() & merged['DEP_DELAY'].notna()).sum()):,}")
+# Same rule as the integration step (04): hourly airport reports FM-15 and FM-16 only,
+# each flight gets the most recent reading before its scheduled departure.
+is_hourly = jan["REPORT_TYPE"].astype(str).str.strip().isin(["FM-15", "FM-16"])
+obs = jan.loc[~no_reading & is_hourly, ["DATE"] + FIELDS].sort_values("DATE").rename(columns={"DATE": "obs_time"})
+flights_sorted = ORD_FLIGHTS.dropna(subset=["sched_dep"]).sort_values("sched_dep")
+for label, tol in [("60 min", "60min"), ("90 min", "90min")]:
+    merged = pd.merge_asof(flights_sorted, obs, left_on="sched_dep", right_on="obs_time",
+                           direction="backward", tolerance=pd.Timedelta(tol))
+    report(D, "feasibility", f"ORD flights with an hourly weather reading in the {label} before scheduled departure",
+           f"{merged['obs_time'].notna().mean():.1%}", "assumes BTS scheduled time and NOAA LCD time are both local time")
+    report(D, "feasibility", f"flights with delay value AND a weather reading in the {label} before departure",
+           f"{int((merged['obs_time'].notna() & merged['DEP_DELAY'].notna()).sum()):,}")
 
 
 # %% Cell 6: save the results table
