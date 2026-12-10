@@ -6,11 +6,10 @@ Reads  data/raw/*  and writes  data/clean/*  plus results/cleaning_log.csv.
 Run from the repo root:  python scripts/03_clean.py
 Requires pandas >= 2.0
 """
-# %% Cell 1: setup
+# setup
 from pathlib import Path
 
 import pandas as pd
-
 
 def find_root() -> Path:
     try:
@@ -22,7 +21,6 @@ def find_root() -> Path:
                 return p
         raise SystemExit("Open the repo root folder in VS Code first.")
 
-
 ROOT = find_root()
 RAW = ROOT / "data" / "raw"
 CLEAN = ROOT / "data" / "clean"
@@ -32,15 +30,13 @@ RESULTS_DIR.mkdir(exist_ok=True)
 
 LOG = []
 
-
 def log(dataset, step, issue, rows_before, rows_after):
     LOG.append({"dataset": dataset, "step": step, "issue_found": issue,
                 "rows_before": rows_before, "rows_after": rows_after,
                 "rows_removed": rows_before - rows_after})
     print(f"[{dataset}] {step}: {rows_before:,} -> {rows_after:,} rows")
 
-
-# %% Cell 2: flights
+# flights
 D = "flights"
 flights = pd.read_csv(RAW / "T_ONTIME_REPORTING.csv")
 n0 = len(flights)
@@ -62,8 +58,7 @@ log(D, "drop exact duplicates", "duplicate rows (none found in raw data)", len(o
 # DEP_DELAY / DEP_TIME, and extreme delays beyond 12 h. Analysis should filter CANCELLED == 0.
 deduped.to_csv(CLEAN / "flights_ord_jan2026_clean.csv", index=False)
 
-
-# %% Cell 3: airports
+# airports
 D = "airports"
 AIRPORT_COLS = ["airport_id", "name", "city", "country", "iata", "icao", "latitude",
                 "longitude", "altitude_ft", "utc_offset", "dst", "timezone", "type", "source"]
@@ -80,8 +75,7 @@ log(D, "keep ORD only", "7,698 airports worldwide, join needs one row", len(airp
 assert len(ord_airport) == 1, "Expected exactly one airport record for ORD."
 ord_airport.to_csv(CLEAN / "airports_ord_clean.csv", index=False)
 
-
-# %% Cell 4: weather
+# weather
 D = "weather"
 weather = pd.read_csv(RAW / "noaa_lcd_ord_2026.csv", low_memory=False)
 weather["DATE"] = pd.to_datetime(weather["DATE"], errors="coerce")
@@ -109,7 +103,6 @@ clean_weather.insert(0, "iata", "ORD")  # join key to airports
 # the analysis stage converts it to a number.
 clean_weather.to_csv(CLEAN / "weather_ord_jan2026_clean.csv", index=False)
 
-
-# %% Cell 5: save cleaning log
+# save cleaning log
 pd.DataFrame(LOG).to_csv(RESULTS_DIR / "cleaning_log.csv", index=False)
 print("\nSaved", len(LOG), "steps to results/cleaning_log.csv")
