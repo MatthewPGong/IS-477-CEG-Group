@@ -60,7 +60,7 @@ Yes. The join key between flights and airports is `ORIGIN = iata`, and ORD exist
 
 ### Post-integration assessment
 
-After the merge, [`scripts/05_data_quality_post_assessment.py`](scripts/05_data_quality_post_assessment.py) repeats the checks on [`data/integrated/ord_jan2026_integrated.csv`](data/integrated/ord_jan2026_integrated.csv). It was written by Alex Von Holten, adapted from script 02, and its 41 checks are saved to [`data/integrated/results/integrated_quality_assessment.csv`](data/integrated/results/integrated_quality_assessment.csv).
+After the merge, [`scripts/05_data_quality_post_assessment.py`](scripts/05_data_quality_post_assessment.py) repeats the checks on [`data/integrated/ord_jan2026_integrated.csv`](data/integrated/ord_jan2026_integrated.csv). It was written by Alex Von Holten, adapted from script 02, and its 41 checks are saved to [`results/integrated_quality_post_assessment.csv`](results/integrated_quality_post_assessment.csv).
 
 - *Completeness:* The merged file has 25,131 rows and 42 columns. 166 flights (0.7%) have no weather observation, so all weather columns are missing for them and 24,965 flights (99.3%) are matched. The 909 missing `DEP_DELAY` values are all cancelled flights, because no non-cancelled flight lacks a delay. 893 flights have no `DEP_TIME`.
 - *Accuracy:* `CRS_DEP_TIME` is a valid time in every row, `DEP_DEL15` agrees with `DEP_DELAY >= 15` in every row, and all airport codes are valid three-letter codes. Delays range from -28 to 1,610 minutes, and 36 flights are more than 12 hours late, which we kept as genuine events. The O'Hare coordinates match the known location.
@@ -109,14 +109,14 @@ To reiterate from the summary what our research question is: how do weather cond
 |Strong Wind|396|10.20|
 |Poor Weather|1760|45.35|
 
-Among the 21,296 flights that were not cancelled or delayed by 60+ minutes, the following weather conditions were true:
+Among the 21,250 flights that were not cancelled or delayed by 60+ minutes, the following weather conditions were true:
 
 | Weather Type | Number of Flights Experiencing Conditions | Percentage of Total On Time Flights|
 |---|---|---|
-|Low Visibility|1449|6.80|
-|Precipitation|4111|19.30|
-|Strong Wind|1437|6.75|
-|Poor Weather|5177|24.31|
+|Low Visibility|1448|6.81|
+|Precipitation|4101|19.30|
+|Strong Wind|1430|6.73|
+|Poor Weather|5161|24.29|
 
 Flights scheduled in what was classified as "poor weather" experienced significant delays or cancellations 1760 out of 6921 times for a rate of 25.43%. Just 2,106 out of 18,044 flights in clear conditions were cancelled or significantly delayed, a rate of just 11.67%. You were about 2.2 times more likely to experience significant delays or cancellations at O'Hare in January 2026 when the weather was poor. This is further illustrated by the visualization below.
 
