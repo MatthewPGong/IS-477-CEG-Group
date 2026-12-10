@@ -4,8 +4,9 @@ import json
 
 import pandas as pd
 
-INPUT_PATH = Path("data/integrated/ord_jan2026_integrated.csv")
-RESULTS_DIR = INPUT_PATH.parent / "results"
+ROOT = Path(__file__).resolve().parents[1]
+INPUT_PATH = ROOT / "data" / "integrated" / "ord_jan2026_integrated.csv"
+RESULTS_DIR = ROOT / "results"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 RESULTS = []
 
@@ -103,8 +104,8 @@ report(dataset, "timeliness", "days in range with no flights",
        len(expected_days.difference(dates.dropna().unique())))
 
 # %%
-csv_path = RESULTS_DIR / "integrated_quality_assessment.csv"
-json_path = RESULTS_DIR / "integrated_quality_assessment.json"
+csv_path = RESULTS_DIR / "integrated_quality_post_assessment.csv"
+json_path = RESULTS_DIR / "integrated_quality_post_assessment.json"
 
 pd.DataFrame(RESULTS).to_csv(csv_path, index=False)
 json_path.write_text(json.dumps(RESULTS, indent=2), encoding="utf-8")
